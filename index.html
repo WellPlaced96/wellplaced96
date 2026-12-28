@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well Placed 96</title>
+<meta name="claude:search" content="바이오 전공자와 현직자를 위한 진로 적합도 검사 Well Placed 96의 홈페이지입니다. 실험실의 웰 플레이트처럼 바이오 세부 분야와 진로 경로의 조합을 색으로 보여 주는 검사를 소개하고, 검사 시작 버튼, 진행 방법, 대상, 연구와 개인정보 안내를 담았습니다. 현직자 후기가 들어갈, 천천히 옆으로 흘러가는 카드 자리도 있습니다. 흰 바탕에 파란 웰과 노란 표시가 있는 서비스 소개 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1018);--ink:light-dark(#111827,#e8ecf4);--mute:light-dark(#5b6474,#9aa4b6);--line:light-dark(#dde2ea,#263043);--blue:light-dark(#1b3fd8,#6d8bff);--deep:light-dark(#0f2394,#16205a);--well:light-dark(#f3f5f9,#151b27);--plate:light-dark(#e6eaf1,#1b2232);--yel:#f2b705;--soft:light-dark(#eef2ff,#121a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,5vw)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+h3{font-size:19px;line-height:1.3}
+p{margin:0}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+section{padding-block:clamp(48px,8vw,96px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
+.mark{display:grid;grid-template-columns:repeat(4,7px);gap:2px}
+.mark i{width:7px;height:7px;border-radius:50%;background:var(--plate)}
+.mark i.h{background:var(--blue)}.mark i.t{background:var(--yel)}
+nav{display:flex;gap:18px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+@media(max-width:720px){nav{display:none}}
+header .btn{min-height:40px;padding:0 14px;font-size:14px;background:var(--blue);color:#fff}
+</style>
+<header><div class="in">
+  <a class="logo" href="#top" aria-label="Well Placed 96 처음으로"><span class="mark" aria-hidden="true"><i></i><i class="h"></i><i></i><i></i><i class="h"></i><i class="t"></i><i class="h"></i><i></i></span>Well Placed 96</a>
+  <nav aria-label="주요 메뉴"><a href="#how">검사 방법</a><a href="#plate">결과 보기</a><a href="#reviews">후기</a><a href="#who">대상</a><a href="#research">연구</a></nav>
+  <a class="btn" href="#start">검사 시작</a>
+</div></header>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-block:clamp(40px,7vw,88px)}
+.hero .in{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
+@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.hero h1{font-size:clamp(36px,5.6vw,56px);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero .lead{font-size:18px;color:#d6defc;max-width:34ch;margin-bottom:28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero .go{background:var(--yel);color:#1a1300}
+.hero .ghost{border-color:#9fb0f5;color:#fff}
+.pick2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px;scroll-margin-top:90px}
+.opt{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:16px;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.opt b{font-size:19px}.opt span{font-size:15px;font-weight:500}.opt small{font-size:12px;opacity:.8;margin-top:4px;word-break:keep-all}
+.opt.go{background:var(--yel);color:#1a1300}
+.opt.long{border-color:#9fb0f5;color:#fff}
+.opt:hover{transform:translateY(-2px)}
+@media(max-width:420px){.pick2{grid-template-columns:1fr}}
+.hero .meta{margin-top:18px;font-size:14px;color:#aebcf3}
+.bigplate{background:#e6eaf1;border-radius:28px;padding:clamp(14px,2.4vw,26px);box-shadow:0 30px 60px -30px rgb(0 0 0/.6)}
+.grid96{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,.8vw,9px)}
+.grid96 i{aspect-ratio:1;border-radius:50%;background:#f3f5f9;box-shadow:inset 0 2px 4px rgb(0 0 0/.15);transition:background .8s}
+.grid96 i.top{outline:3px solid #111827;outline-offset:2px}
+.plabel{display:flex;justify-content:space-between;color:#5b6474;font-size:12px;margin-top:10px}
+</style>
+<section class="hero" id="top"><div class="in">
+  <div>
+    <h1>바이오 진로, <em>나에게 맞는 웰</em>을 찾아보세요</h1>
+    <p class="lead">질문에 답하면 바이오 세부 분야와 진로 경로의 조합이 웰 플레이트처럼 색으로 채워져요. 파란색에서 노란색으로 갈수록 나에게 잘 맞는 자리예요.</p>
+    <div class="pick2" id="start">
+      <a class="opt go" href="/short/"><b>짧은 설문</b><span>44문항 · 약 7분</span><small>분야 18개 × 경로 3개 · 직무 4개</small></a>
+      <a class="opt long" href="/long/"><b>긴 설문</b><span>111문항 · 약 13분</span><small>분야 18개 × 경로 5개 · 직무 12개</small></a>
+    </div>
+    <p class="meta">무료 · 로그인 없음 · 이름을 받지 않아요 · <a href="#plate" style="color:#fff">결과 예시 보기</a></p>
+  </div>
+  <div class="bigplate" role="img" aria-label="96개의 웰이 있는 플레이트 그림. 몇 개의 웰이 파란색에서 노란색까지 색이 들어가고, 한 웰에 진한 테두리가 있어요.">
+    <div class="grid96" id="g96"></div>
+    <div class="plabel"><span>A1</span><span>Well Placed 96</span><span>H12</span></div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;gap:16px;margin-top:28px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{border-top:3px solid var(--blue);padding-top:16px}
+.step b{display:block;font-size:44px;line-height:1;color:var(--blue);margin-bottom:10px;font-weight:700}
+.step p{color:var(--mute);margin-top:6px}
+</style>
+<section id="how"><div class="in">
+  <h2>세 단계면 끝나요</h2>
+  <p class="note" style="font-size:16px;max-width:60ch">실험 하나를 돌리듯, 질문에 답하고 플레이트를 읽으면 돼요.</p>
+  <div class="steps">
+    <div class="step"><b>44</b><h3>질문에 답하기</h3><p>앞의 29개는 얼마나 끌리는지 1~5점으로, 뒤의 15개는 둘 중 가까운 쪽을 골라요. 여러 항목에 모두 높게 답해도 괜찮아요.</p></div>
+    <div class="step"><b>57</b><h3>플레이트 읽기</h3><p>18개 세부 분야와 대학·정부출연연구소·기업 3개 경로의 조합이 점수만큼 진해져요. 가장 잘 맞는 칸에는 노란 테두리가 생겨요.</p></div>
+    <div class="step"><b>4</b><h3>직무까지 보기</h3><p>연구개발, 생산·공정, 품질관리, 인허가·사업개발 직무 적합도를 함께 보여 줘요. 날짜가 찍힌 결과 이미지로 저장할 수 있어요.</p></div>
+  </div>
+</div></section>
+
+<style>
+.ex{background:var(--soft)}
+.ex .in{display:grid;gap:clamp(24px,4vw,56px);align-items:start}
+@media(min-width:900px){.ex .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mini{background:var(--plate);border-radius:20px;padding:14px 12px;border:1px solid var(--line)}
+.mh,.mr{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,40px);gap:6px;align-items:center}
+.mh span{font-size:12px;color:var(--mute);text-align:center}
+.mg{font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 4px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.mr{margin:4px 0;font-size:14px}
+.mw{width:34px;height:34px;border-radius:50%;justify-self:center;display:grid;place-items:center;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.mw.top{outline:3px solid var(--ink);outline-offset:2px}
+.mw.rare{background:transparent!important;border:1.5px dashed var(--line);color:var(--mute)!important}
+.points{display:grid;gap:18px;margin-top:20px}
+.points div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px}
+.points i{width:18px;height:18px;border-radius:50%;margin-top:4px}
+</style>
+<section class="ex" id="plate"><div class="in">
+  <div>
+    <h2>결과는 이렇게 보여요</h2>
+    <p style="color:var(--mute);max-width:52ch">한 사람의 실제 파일럿 결과 일부예요. 합성생물학과 바이오소재·조직공학이 기업 경로에서 가장 진한 노란색으로 나왔어요.</p>
+    <div class="points">
+      <div><i style="background:linear-gradient(90deg,rgb(27,63,216),rgb(226,230,240),rgb(247,181,0))"></i><p><b>색</b> · 파란색은 덜 맞고, 노란색으로 갈수록 흥미, 일하는 방식, 원하는 근무 환경이 잘 맞는 조합이에요.</p></div>
+      <div><i style="background:var(--bg);outline:3px solid var(--ink);outline-offset:-3px"></i><p><b>진한 테두리</b> · 지금 가장 잘 맞는 한 칸이에요.</p></div>
+      <div><i style="border:1.5px dashed var(--mute)"></i><p><b>점선 칸</b> · 국내 일자리가 드문 조합이라 추천에서 뺐어요.</p></div>
+    </div>
+  </div>
+  <div class="mini" aria-label="결과 플레이트 예시">
+    <div class="mh"><span></span><span>대학</span><span>정부출연연구소</span><span>기업</span></div>
+    <div id="mini"></div>
+    <p class="note" style="margin:10px 2px 0">예시 결과 · 18개 분야 중 일부만 보여요</p>
+  </div>
+</div></section>
+
+<style>
+.rv{padding-block:clamp(48px,8vw,96px);border-bottom:1px solid var(--line)}
+.rvtop{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-padding-inline:max(16px,5vw);padding:24px max(16px,5vw) 12px;margin-inline:calc(-1 * max(16px,5vw));scrollbar-width:thin}
+.card{flex:0 0 min(320px,82%);scroll-snap-align:start;border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--bg);display:flex;flex-direction:column;gap:14px}
+.who2{display:flex;align-items:center;gap:12px}
+.av{width:52px;height:52px;border-radius:50%;background:var(--plate);display:grid;place-items:end center;overflow:hidden;flex:none}
+.av svg{width:40px;height:40px;fill:light-dark(#b8c0cd,#3a4459)}
+.who2 b{display:block;font-size:16px}
+.who2 span{font-size:13px;color:var(--mute)}
+.res2{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:var(--soft);border-radius:999px;padding:4px 12px;align-self:flex-start}
+.res2 i{width:10px;height:10px;border-radius:50%;background:var(--blue);outline:2px solid var(--yel);outline-offset:1px}
+.quote{color:var(--mute);font-size:15px;flex:1}
+.tag{font-size:12px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
+</style>
+<section class="rv" id="reviews"><div class="in">
+  <div class="rvtop">
+    <div><h2>먼저 해 본 사람들</h2><p style="color:var(--mute);max-width:56ch">바이오 현장에서 일하는 사람들이 검사를 해 보고 남긴 이야기예요. 지금은 파일럿 참여자의 후기를 받는 중이에요.</p></div>
+    <div class="arrows"><button id="prev" aria-label="이전 후기">‹</button><button id="next" aria-label="다음 후기">›</button></div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="후기 목록, 천천히 흘러가며 손으로 넘기면 잠시 멈춰요"></div>
+</div></section>
+
+<style>
+.who{display:grid;gap:12px;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.who div{border:1px solid var(--line);border-radius:16px;padding:18px}
+.who p{color:var(--mute);font-size:15px;margin-top:6px}
+</style>
+<section id="who"><div class="in">
+  <h2>이런 분께 맞아요</h2>
+  <p class="note" style="font-size:16px;max-width:60ch">학력이나 지금 하는 일과 상관없이, 바이오 분야에서 다음 자리를 고민하는 누구나요.</p>
+  <div class="who">
+    <div><h3>학부생</h3><p>전공 안에서 어느 분야, 어느 경로로 갈지 처음 그려 보는 분</p></div>
+    <div><h3>대학원생</h3><p>연구실 다음 단계로 학계, 정부출연연구소, 기업 중 어디가 맞을지 고민하는 분</p></div>
+    <div><h3>현직자</h3><p>생산, 품질, 연구 등 지금 자리에서 다른 직무나 분야로 옮길지 살피는 분</p></div>
+    <div><h3>선취업 후진학</h3><p>일하면서 공부를 이어 가며 다음 방향을 정하려는 분</p></div>
+    <div><h3>구직·쉬는 중</h3><p>잠시 멈춘 지금, 다시 시작할 방향을 정리하고 싶은 분</p></div>
+  </div>
+</div></section>
+
+<style>
+.rs{background:var(--deep);color:#fff}
+.rs .in{display:grid;gap:clamp(24px,4vw,56px)}
+@media(min-width:900px){.rs .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rs p{color:#d6defc}
+.facts{display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #2f43a8}
+.facts b{color:var(--yel);font-weight:700}
+</style>
+<section class="rs" id="research"><div class="in">
+  <div>
+    <h2>함께 다듬는 검사예요</h2>
+    <p style="max-width:48ch">Well Placed 96은 아직 파일럿 단계예요. 분야 구분은 OECD 연구분야 분류와 국가 바이오산업 분류를 바탕으로 했고, 점수 기준은 응답을 모아 검증하고 있어요. 결과는 정답이 아니라 지금의 흥미와 우선순위를 비춰 보는 거울로 봐 주세요.</p>
+  </div>
+  <div class="facts">
+    <div><b>지금</b><p>짧은 설문 v0.6 · 긴 설문 v1.1 · 문항과 채점 기준 개선 중</p></div>
+    <div><b>다음</b><p>연구윤리 심의를 거친 뒤 본조사 시작</p></div>
+    <div><b>장기</b><p>2년 뒤 다시 응답받아, 검사 결과가 실제 진로와 얼마나 맞는지 확인</p></div>
+    <div><b>공유</b><p>모인 결과는 개인을 알 수 없는 통계로만 공개</p></div>
+  </div>
+</div></section>
+
+<style>
+.pv{display:grid;gap:clamp(24px,4vw,56px)}
+@media(min-width:900px){.pv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pv ul{margin:0;padding-left:20px;color:var(--mute)}
+.pv li{margin:6px 0}
+.cta{margin-top:clamp(40px,6vw,72px);background:var(--blue);color:#fff;border-radius:24px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h3{font-size:clamp(22px,3vw,30px)}
+.cta .btn{background:var(--yel);color:#1a1300}
+</style>
+<section id="privacy"><div class="in">
+  <div class="pv">
+    <div><h2>응답은 이렇게 다뤄요</h2><p style="color:var(--mute);max-width:46ch">제출 버튼을 누르고 저장에 동의할 때만 응답이 저장돼요. 결과만 보고 나가면 아무것도 남지 않아요.</p></div>
+    <ul>
+      <li>저장 항목: 문항 응답, 계산된 결과, 배경 문항, 피드백, 소요 시간</li>
+      <li>이름, 학교와 회사 이름은 받지 않아요</li>
+      <li>이메일은 새 버전 알림을 원해서 따로 동의한 사람에게만 받고, 응답과 연결하지 않아요</li>
+      <li>목적: 문항과 채점 기준 개선, 바이오 진로 연구</li>
+      <li>보관 기간: 수집일로부터 2년</li>
+    </ul>
+  </div>
+  <div class="cta">
+    <div><h3>내 플레이트에서 어느 웰이 노랗게 빛날까요?</h3><p style="color:#d6defc;margin-top:6px">짧은 설문 약 7분, 긴 설문 약 13분. 모두 무료예요.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/short/">짧은 설문</a><a class="btn" style="background:transparent;color:#fff;border-color:#fff" href="/long/">긴 설문</a></div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:var(--mute)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer><div class="in">
+  <span>© 2026 Well Placed 96 · 파일럿 서비스</span>
+  <span>점수 기준은 가설 단계이며, 진로 결정은 여러 정보를 함께 보고 내려 주세요.</span>
+</div></footer>
+
+<script>
+{
+const CMAP=[[27,63,216],[226,230,240],[247,181,0]],cmap=t=>{t=Math.max(0,Math.min(1,t));const k=t<.5?0:1,u=t<.5?t*2:(t-.5)*2,a=CMAP[k],b=CMAP[k+1];return 'rgb('+[0,1,2].map(i=>Math.round(a[i]+(b[i]-a[i])*u)).join(',')+')'};
+const g=document.getElementById('g96'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hot={14:.9,15:.7,26:.55,27:.95,28:.6,38:.5,39:.8,40:1,41:.6,51:.55,52:.7,63:.4,64:.5,75:.35,30:.3,44:.25};
+const cells=Array.from({length:96},(_,i)=>{const e=document.createElement('i');g.appendChild(e);return e});
+const paint=(on)=>cells.forEach((e,i)=>{const t=on?(hot[i]||0):0;e.style.background=t?cmap(t):'#f3f5f9';e.classList.toggle('top',on&&i===40)});
+if(reduce)paint(true);else{paint(false);setTimeout(()=>paint(true),400)}
+const M=[['기초과학',[['분자·세포생물학',[57,54,63]],['미생물학',[58,54,63]],['바이오인포매틱스',[61,58,67]],['신경과학',[42,38,47],2]]],['응용과학',[['합성생물학',[65,62,71]],['바이오소재·조직공학',[65,62,71]],['세포·유전자치료제',[47,44,53]],['화장품 바이오',[52,48,57],0]]]];
+let h='';M.forEach(([gn,rows])=>{h+='<div class="mg">'+gn+'</div>';rows.forEach(([n,s,r])=>{h+='<div class="mr"><span>'+n+'</span>'+s.map((v,j)=>{const t=Math.max(0,Math.min(1,(v-35)/45)),rare=(r===j)||(r===0&&j===1);const top=n==='합성생물학'&&j===2;return '<span class="mw'+(top?' top':'')+(rare?' rare':'')+'" style="background:'+cmap(t)+';color:'+(t>=.25?'#111827':'#fff')+'">'+v+'</span>'}).join('')+'</div>'})});
+document.getElementById('mini').innerHTML=h;
+const RV=[['제약사','품질관리(QC)','3년차'],['바이오 위탁생산(CDMO)','생산','2년차'],['정부출연연구소','연구원','박사후'],['바이오 벤처','연구개발','신입'],['대학원','석사과정','바이러스학'],['제약사','인허가(RA)','5년차']];
+const sil='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="8"/><path d="M4 40c0-9 7-15 16-15s16 6 16 15z"/></svg>';
+const cardHTML=(hide)=>RV.map(([org,role,yr])=>'<article class="card"'+(hide?' aria-hidden="true"':'')+'><div class="who2"><div class="av">'+sil+'</div><div><b>'+org+'</b><span>'+role+' · '+yr+'</span></div></div><span class="res2"><i></i>내 결과: 받는 중</span><p class="quote">실제 참여자의 후기가 들어갈 자리예요. 결과가 지금 하는 일과 얼마나 맞았는지, 새로 알게 된 점을 적어 주세요.</p><p class="tag">후기 예정 자리 · 동의받은 실제 후기로 바꿔요</p></article>').join('');
+document.getElementById('track').innerHTML=cardHTML(false)+cardHTML(true);
+const tr=document.getElementById('track'),step=()=>tr.querySelector('.card').offsetWidth+16;
+document.getElementById('prev').onclick=()=>tr.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'});
+document.getElementById('next').onclick=()=>tr.scrollBy({left:step(),behavior:reduce?'auto':'smooth'});
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();tr.scrollBy({left:step()})}if(e.key==='ArrowLeft'){e.preventDefault();tr.scrollBy({left:-step()})}});
+let pos=0,last=0,held=false,timer=null;const SPEED=28;
+const half=()=>tr.scrollWidth/2;
+const hold=()=>{held=true;clearTimeout(timer);timer=setTimeout(()=>{held=false;pos=tr.scrollLeft;last=0},2000)};
+['pointerdown','touchstart','wheel','keydown'].forEach(ev=>tr.addEventListener(ev,hold,{passive:true}));
+['prev','next'].forEach(id=>document.getElementById(id).addEventListener('click',hold));
+tr.addEventListener('scroll',()=>{if(held&&tr.scrollLeft>=half())tr.scrollLeft-=half()},{passive:true});
+const loop=ts=>{if(!held){if(last){pos+=SPEED*(ts-last)/1000;if(pos>=half())pos-=half();tr.scrollLeft=pos}last=ts}else last=0;requestAnimationFrame(loop)};
+if(!reduce)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

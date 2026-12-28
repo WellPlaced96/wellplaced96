@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_top">
+<title>바이오 진로 적합도 · 긴 설문</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a personal career-exploration tool, calm and exact
+   IDEA an assay plate: each field x path combination is a well that colours in as you answer
+   PICTURE the result plate (17 fields x 3 paths, grouped in 4 blocks) plus a job-fit strip
+   COLOUR white ground, near-black ink, TMB blue for well signal, stop-solution yellow for the top hit
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT laptop: questions left, sticky plate right; phone: title, questions, plate after, slim sticky bar with top hit */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1018);--ink:light-dark(#111827,#e8ecf4);--mute:light-dark(#5b6474,#9aa4b6);--line:light-dark(#dde2ea,#263043);--blue:light-dark(#1b3fd8,#6d8bff);--well:light-dark(#f3f5f9,#151b27);--plate:light-dark(#e6eaf1,#1b2232);--yel:#f2b705;--soft:light-dark(#eef2ff,#141b2e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
+h3{font-size:17px;margin:0}
+.lede{color:var(--mute);max-width:64ch;margin:0}
+.note{font-size:13px;color:var(--mute)}
+.grid{display:grid;gap:clamp(20px,3vw,44px);margin-top:28px}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.side{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:4px}}
+.sec{margin-bottom:34px}
+.sec>p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.qt{margin:0 0 10px;font-weight:500}
+.bi{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.bi .a{font-size:15px}
+.bi .b{font-size:15px;text-align:right}
+.dots{display:flex;gap:6px;align-items:center}
+.dots button{border-radius:50%;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;padding:0}
+.dots button:nth-child(1),.dots button:nth-child(5){width:40px;height:40px}
+.dots button:nth-child(2),.dots button:nth-child(4){width:32px;height:32px}
+.dots button:nth-child(3){width:24px;height:24px}
+.dots button:hover{border-color:var(--blue)}
+.dots button:focus-visible,.pickb:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dots button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+@media(max-width:640px){.bi{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b" "d d";gap:8px 16px;align-items:start}.bi .a{grid-area:a}.bi .b{grid-area:b;text-align:left}.bi .dots{grid-area:d;justify-content:space-between;padding:2px 0}.bi .a::before{content:"A ";font-weight:700;color:var(--blue)}.bi .b::before{content:"B ";font-weight:700;color:var(--blue)}}
+.ov{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.6);display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.ovb{background:var(--bg);border-radius:16px;padding:16px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.ovb img{display:block;width:100%;border-radius:8px;border:1px solid var(--line)}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pickb{min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:15px inherit;font-family:inherit;cursor:pointer;text-align:left}
+.pickb[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.scale{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.scale span{font-size:13px;color:var(--mute)}
+.scale button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px inherit;font-family:inherit;cursor:pointer}
+.scale button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.plate{background:var(--plate);border-radius:22px;padding:14px 12px 16px;border:1px solid var(--line)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 4px 10px;flex-wrap:wrap}
+.ptop b{font-size:15px}
+.pg{display:grid;grid-template-columns:minmax(96px,1.5fr) repeat(5,minmax(0,1fr));gap:5px 6px;align-items:center}
+.ph{font-size:12px;line-height:1.2;word-break:keep-all;text-align:center;color:var(--mute);font-weight:500}
+.grp{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--mute);margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.fl{font-size:13.5px;line-height:1.2}
+.w{width:38px;height:38px;justify-self:center;border-radius:50%;background:var(--well);box-shadow:inset 0 2px 4px rgb(0 0 0/.18);display:grid;place-items:center;font:500 13px inherit;font-family:inherit;transition:background .4s;font-variant-numeric:tabular-nums}
+.w.top{outline:3px solid var(--ink);outline-offset:2px}
+.legend{display:flex;align-items:center;gap:8px;margin:12px 4px 0;font-size:13px;color:var(--mute)}
+.w.rare{background:transparent!important;border:1.5px dashed var(--line);box-shadow:none;color:var(--mute)!important;opacity:.7}
+.legend i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,rgb(27,63,216),rgb(226,230,240),rgb(247,181,0))}
+.jobs{margin-top:16px}
+.jr{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.jr .tr{height:10px;border-radius:5px;background:var(--well)}
+.jr .tr i{display:block;height:100%;border-radius:5px;background:var(--blue);transition:width .4s}
+.jr b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.res{margin-top:18px}
+.pick{border-top:1px solid var(--line);padding:12px 0}
+.pick h3{display:flex;justify-content:space-between;gap:10px}
+.pick h3 span{white-space:nowrap;color:var(--blue)}
+.sub{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:2px 0 6px}
+.pick p{margin:2px 0;font-size:14px}
+.ok{color:light-dark(#0b7a43,#5fd39a)}
+.warn{color:light-dark(#a14b00,#ffb066)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.fb{background:var(--soft);border-radius:16px;padding:20px;margin-top:8px}
+.fb label{display:block;margin:14px 0 6px;font-weight:500}
+textarea{width:100%;min-height:90px;font:16px/1.5 inherit;font-family:inherit;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#out{display:none;margin-top:10px}
+.bar{display:none}
+@media(max-width:959px){.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--bg);font-size:14px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}body{padding-bottom:64px}}
+@media(max-width:420px){.pg{grid-template-columns:minmax(84px,1.4fr) repeat(5,minmax(0,1fr))}.w{width:30px;height:30px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.w,.jr .tr i{transition:none}}
+.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 20px}
+select{width:100%;min-height:44px;font:16px inherit;font-family:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.consent{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;margin-top:12px}
+.consent ul{margin:6px 0 0;padding-left:20px}
+.fb .chk{display:flex;gap:10px;align-items:center;margin:14px 0 0;font-weight:500;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.msg{margin-top:12px;font-size:15px}
+.msg.err{color:light-dark(#b42318,#ff8a80)}
+.msg.done{color:light-dark(#0b7a43,#5fd39a);font-weight:500}
+.pbar{position:sticky;top:0;z-index:6;height:6px;background:var(--well)}
+.pbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.s1{background:var(--soft);border-radius:16px;padding:18px;margin:4px 0 34px}
+.s1 ol{margin:8px 0 12px;padding-left:22px}
+.w.wait{background:var(--well)!important;color:transparent!important}
+.optin{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#email{width:100%;min-height:44px;font:16px inherit;font-family:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.btn:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<div class="pbar" aria-hidden="true"><i id="pbi"></i></div>
+
+<div class="band"><div class="in">
+  <h1>바이오 진로 적합도 검사 · 긴 설문</h1>
+  <p class="lede">두 단계로 나뉜 111문항, 약 13분이에요. 1단계(68문항)를 마치면 나에게 맞는 바이오 세부 분야 순위가 먼저 나오고, 2단계(43문항)까지 마치면 18개 분야와 5개 경로(대학, 정부출연연구소, 대기업, 벤처, 병원)의 플레이트와 12개 직무 적합도가 완성돼요.</p>
+  <p class="note" style="margin-top:8px">파일럿 v1.1 · 분야 구분은 OECD 연구분야 분류, AIMBE 의생물공학 전공 영역, 생명공학 색깔 분류를 바탕으로 했고 채점 기준은 가설입니다. 결과는 지금의 고민과 우선순위를 반영하므로 몇 달 뒤 다시 해 보세요. 맨 아래에서 동의하고 제출하면 응답이 설문 진행자의 구글 시트에 익명으로 저장됩니다.</p>
+
+  <div class="grid">
+    <div id="qs"></div>
+    <aside class="side">
+      <div class="plate">
+        <div class="ptop"><b>결과 플레이트</b><span class="note" id="prog"></span></div>
+        <div class="pg" id="pg"></div>
+        <div class="legend">낮음<i></i>높음</div><p class="note" style="margin:6px 2px 0">점선 칸: 국내 일자리가 드문 조합이라 추천에서 뺐어요.</p>
+      </div>
+      <div class="jobs"><h3>직무 적합도</h3><div id="jobs"></div></div>
+      <div class="res" id="res"></div>
+      <div class="tools">
+        <button class="btn pri" id="saveimg" disabled>결과 이미지 저장</button>
+        <button class="btn" id="demo">예시 응답 채우기</button>
+        <button class="btn" id="reset">처음부터</button>
+      </div>
+    </aside>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="in">
+  <div class="fb">
+    <h2>제출하기</h2>
+    <p class="note" style="margin:0">결과를 확인했다면 아래를 채우고 제출해 주세요. 설문을 다듬는 데 쓰입니다.</p>
+
+    <h3 style="margin-top:18px">응답자 배경</h3>
+    <div class="bg">
+      <div><label for="bg1">최종 학력</label><select id="bg1"><option value="">선택</option><option>고등학교 졸업</option><option>전문대·폴리텍 졸업</option><option>학사</option><option>석사</option><option>박사</option></select></div>
+      <div><label for="bg2">현재(또는 주로 해 온) 세부 분야</label><select id="bg2"></select></div>
+      <div><label for="bg3">현재 일하는 곳</label><select id="bg3"><option value="">선택</option><option>대학</option><option>정부출연연구소</option><option>대기업</option><option>벤처·중소기업</option><option>병원</option><option>기타</option><option>아직 없음</option></select></div>
+      <div><label for="bg4">현재 직무</label><select id="bg4"><option value="">선택</option><option>연구개발</option><option>공정개발</option><option>데이터·바이오인포</option><option>생산(제조)</option><option>QC(품질관리)</option><option>QA(품질보증)</option><option>RA(인허가)</option><option>임상개발</option><option>사업개발·기술이전</option><option>영업</option><option>마케팅</option><option>학술(MSL)</option><option>학생</option><option>없음(구직·휴식 중)</option><option>기타</option></select></div>
+    </div>
+    <label>지금 하는 일(또는 공부)에 대한 만족도</label>
+    <div class="scale" id="fb0"></div>
+
+    <h3 style="margin-top:22px">파일럿 피드백</h3>
+    <label>질문이 이해하기 쉬웠나요?</label>
+    <div class="scale" id="fb1"></div>
+    <label>결과가 스스로 생각하는 나와 맞나요?</label>
+    <div class="scale" id="fb2"></div>
+    <label for="memo">헷갈린 질문, 빠진 분야, 의견</label>
+    <textarea id="memo" maxlength="1000" placeholder="예: 2단계의 BSL이 무슨 뜻인지 모르겠어요"></textarea>
+
+    <div class="consent">
+      <b>응답 저장 안내</b>
+      <ul>
+        <li>저장 항목: 문항 응답, 계산된 결과, 배경 4문항, 피드백, 소요 시간</li>
+        <li>목적: 설문 문항과 채점 기준 개선</li>
+        <li>이름, 학교, 회사 이름은 받지 않습니다. 이메일은 아래에서 새 버전 알림을 신청할 때만 받습니다</li>
+        <li>보관 기간: 수집일로부터 2년. 제출하지 않으면 아무것도 저장되지 않습니다</li>
+      </ul>
+      <label class="chk"><input type="checkbox" id="agree"> 위 내용을 읽었고 응답 저장에 동의합니다</label>
+      <div class="optin"><b>새 버전 알림 (선택)</b>
+        <p class="note" style="margin:4px 0 6px">설문이 새 버전으로 바뀌면 이메일로 알려 드려요. 이메일은 응답과 따로 저장되어 누가 어떻게 답했는지와 연결되지 않고, 알림 말고 다른 곳에는 쓰지 않아요. 수신 거부를 요청하거나 2년이 지나면 지워요.</p>
+        <label class="chk"><input type="checkbox" id="notify"> 새 버전 알림을 받기 위해 이메일 수집에 동의합니다</label>
+        <input type="email" id="email" maxlength="120" autocomplete="email" placeholder="이메일 주소" hidden>
+      </div>
+    </div>
+    <div class="tools"><button class="btn pri" id="submit" disabled>제출하기</button></div>
+    <p class="note" id="shint" style="margin:8px 0 0"></p>
+    <p class="msg" id="smsg" role="status"></p>
+  </div>
+</div></div>
+
+<div class="ov" id="ov" hidden><div class="ovb">
+  <img id="ovimg" alt="설문 결과 이미지">
+  <p class="note">파일로 바로 저장되지 않았다면 이미지를 길게 누르거나(휴대폰) 오른쪽 클릭해서(컴퓨터) 저장하세요.</p>
+  <div class="tools" style="margin-top:8px"><button class="btn" id="ovclose">닫기</button></div>
+</div></div>
+
+<div class="bar" id="bar"><span id="barT">질문에 답하면 가장 잘 맞는 조합이 여기 표시됩니다</span></div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbw0w5LsOWwUEPBlsMwE5YUT-zV1TX5x1YPdFx3f22holt5TYAW7ynmNVYJdjVClagNk/exec';
+{
+const DIM={
+E_auto:['스스로 정하는 자율을 중시','정해진 방향을 따르는 쪽이 편함'],
+E_stab:['고용·급여 안정을 중시','안정보다 다른 가치를 우선'],
+E_speed:['빠른 속도와 마감에서 힘이 남','시간을 들여 깊이 하고 싶어 함'],
+E_pay:['성과에 따른 보상을 원함','고정된 보상이 편함'],
+E_multi:['여러 일을 두루 맡고 싶어 함','정해진 역할에 집중하고 싶어 함'],
+E_public:['공공의 목적에 끌림','공공성에는 덜 끌림'],
+E_clin:['환자·임상 가까이에서 일하고 싶어 함','임상 현장과는 거리를 두고 싶어 함'],
+J_sell:['설득하고 계약을 따내는 일에 끌림','설득·영업은 덜 끌림'],
+J_biz:['시장과 숫자를 분석하는 일에 끌림','시장 분석은 덜 끌림'],
+J_field:['외근·출장이 많은 일이 괜찮음','한곳에서 일하는 쪽이 좋음'],
+J_reg:['규정과 가이드라인을 맞추는 일이 편함','규정 업무는 덜 끌림'],
+J_hands:['손으로 하는 실험·검사가 좋음','컴퓨터 분석이 더 좋음'],
+M:['생물의 기전을 밝히는 일에 끌림','기전 규명에는 덜 끌림'],
+D:['생물의 기능을 설계해 바꾸는 일에 끌림','설계·개발에는 덜 끌림'],
+T_cell:['살아있는 세포·생물을 다루고 싶어 함','세포·생물을 직접 다루는 데는 덜 끌림'],
+T_mat:['소재·장치를 만드는 데 끌림','소재·장치 개발에는 덜 끌림'],
+T_data:['데이터·코드 분석에 끌림','데이터 분석에는 덜 끌림'],
+A_med:['의료·질병 쪽 응용에 끌림','의료 응용에는 덜 끌림'],
+A_ind:['산업 생산 쪽 응용에 끌림','산업 생산에는 덜 끌림'],
+A_agri:['농식품·환경·해양에 끌림','농식품·환경에는 덜 끌림'],
+A_cons:['소비자 제품(화장품 등)에 끌림','소비자 제품에는 덜 끌림'],
+S_micro:['미생물·바이러스에 끌림','미생물에는 덜 끌림'],
+S_human:['사람·동물의 조직과 장기에 끌림','사람·동물 대상에는 덜 끌림'],
+S_plant:['식물에 끌림','식물에는 덜 끌림'],
+X_mol:['화합물·항체 같은 분자 약에 끌림','분자 약 개발에는 덜 끌림'],
+X_cell:['세포 자체를 치료제로 쓰는 데 끌림','세포 치료제에는 덜 끌림'],
+X_gene:['유전자·mRNA 치료에 끌림','유전자 치료에는 덜 끌림'],
+V_prev:['병을 미리 막는 일에 끌림','예방에는 덜 끌림'],
+V_treat:['환자를 낫게 하는 일에 끌림','치료에는 덜 끌림'],
+W_slow:['길고 큰 실험 사이클이 맞음','짧고 잦은 확인이 맞음'],
+W_vary:['매번 새 조건을 시도하는 게 맞음','한 방법을 완벽히 다듬는 게 맞음'],
+W_design:['실험을 직접 설계하길 원함','정해진 프로토콜 수행이 편함'],
+W_animal:['동물 실험에 거부감이 적음','동물 실험은 피하고 싶어 함'],
+W_bsl:['고위험 생물안전 시설도 괜찮음','고위험 생물안전 시설은 부담스러움'],
+J_std:['정해진 기준을 지키는 일이 편함','처음 해보는 일을 좋아함'],
+J_docs:['문서로 검토·관리하는 일이 편함','직접 데이터를 만드는 일을 선호'],
+J_people:['여러 부서·기관과 소통하는 일이 좋음','실험실 안에서 깊이 일하는 게 좋음'],
+J_scale:['큰 설비로 대량 생산하는 일에 끌림','작은 규모로 다양하게 하는 일을 선호'],
+E_auto:['주제를 스스로 정하는 자유를 중시','주어진 과제를 맡는 쪽이 편함'],
+E_stab:['고용·급여 안정을 중시','안정보다 자율을 우선'],
+E_prod:['결과가 제품으로 남길 원함','결과가 논문으로 남길 원함'],
+E_speed:['빠른 마감 속에서 힘이 남','시간을 들여 깊이 파고 싶어 함'],
+E_team:['팀의 일부로 협업하는 걸 선호','혼자 책임지는 프로젝트를 선호']};
+const SEC=[['I','1단계 · 무엇에 끌리나요','68문항 · 약 7분. 항목마다 얼마나 끌리는지 1(전혀)부터 5(매우)까지 골라 주세요. 여러 항목에 모두 높게 답해도 됩니다.'],
+['E','2단계 · 어떤 곳에서 일하고 싶나요','28문항 · 약 3분. 대학, 정부출연연구소, 대기업, 벤처, 병원을 가르는 근무 환경 선호예요. 1(전혀)~5(매우)로 골라 주세요.'],
+['W','2단계 · 어떻게 일하는 게 맞나요','여기서부터는 둘 중 더 가까운 쪽을 고릅니다. 가운데 점은 정말 반반일 때만 쓰세요.'],
+['J','2단계 · 어떤 직무가 맞나요','연구개발, 생산, 품질, 인허가, 임상, 사업개발, 영업, 마케팅처럼 같은 분야 안에서도 하는 일이 크게 다릅니다.']];
+const Q=[
+['I','세포 안에서 어떤 신호가 어떤 순서로 전달되는지 밝혀내기',{M:1}],
+['I','세포나 단백질에 원래 없던 기능을 새로 넣도록 설계하기',{D:1}],
+['I','세포를 키우며 현미경으로 변화를 관찰하기',{T_cell:1}],
+['I','소재나 장치를 만들고 성능을 측정하기',{T_mat:1}],
+['I','코드로 대량의 유전자·단백질 데이터를 분석하기',{T_data:1}],
+['I','환자 치료에 직접 이어지는 연구',{A_med:1}],
+['I','공장에서 유용한 물질을 싸고 많이 만드는 일',{A_ind:1}],
+['I','농작물·식품·가축을 개선하는 일',{A_agri:1}],
+['I','화장품·건강기능식품처럼 일반 소비자가 매일 쓰는 제품 만들기',{A_cons:1}],
+['I','세균·바이러스 같은 미생물 연구',{S_micro:1}],
+['I','사람·동물의 조직과 장기 연구',{S_human:1}],
+['I','식물이 자라고 환경에 적응하는 방식 연구',{S_plant:1}],
+['I','작은 화합물이나 항체 같은 분자로 질병의 표적을 막는 약 개발',{X_mol:1}],
+['I','환자의 면역세포를 꺼내 개조한 뒤 다시 넣는 치료',{X_cell:1}],
+['I','유전자를 고치거나 mRNA를 넣어 몸이 스스로 치료 물질을 만들게 하는 치료',{X_gene:1}],
+['I','건강한 사람이 병에 걸리지 않도록 미리 막는 일',{V_prev:1}],
+['I','이미 병에 걸린 환자를 낫게 하는 일',{V_treat:1}],
+['I','왜 어떤 사람은 병에 걸리고 어떤 사람은 안 걸리는지 원리 찾기',{M:1}],
+['I','원하는 결과가 나올 때까지 유전자나 분자 구조를 바꿔 가며 개선하기',{D:1}],
+['I','세포·미생물·동물 같은 살아 있는 생물을 직접 다루는 실험',{T_cell:1}],
+['I','칩·센서·하이드로겔 같은 시제품을 설계해 만들기',{T_mat:1}],
+['I','데이터에서 패턴을 찾아 다음 실험 대상을 고르기',{T_data:1}],
+['I','질병을 더 빨리 진단하고 더 잘 치료하는 방법 찾기',{A_med:1}],
+['I','석유로 만들던 화학 원료나 플라스틱을 생물로 대체하는 일',{A_ind:1}],
+['I','바다·토양 같은 환경과 생태계를 지키는 일',{A_agri:1}],
+['I','피부·노화·미용에 관한 연구',{A_cons:1}],
+['I','장내 미생물처럼 미생물 집단 전체가 몸에 미치는 영향 연구',{S_micro:1}],
+['I','뇌·면역·근육 같은 인체 기관이 작동하는 원리 연구',{S_human:1}],
+['I','식물에서 쓸모 있는 물질을 찾아내기',{S_plant:1}],
+['I','약이 몸 안에서 어떻게 흡수되고 사라지는지 연구',{X_mol:1}],
+['I','줄기세포를 원하는 세포로 키워 치료에 쓰기',{X_cell:1}],
+['I','유전자 가위로 질병 유전자를 고치는 치료',{X_gene:1}],
+['I','백신으로 감염병 유행을 막는 일',{V_prev:1}],
+['I','치료 효과를 임상시험으로 확인하는 일',{V_treat:1}],
+['I','아무도 몰랐던 유전자의 역할을 처음 밝혀내기',{M:1}],
+['I','실험실 결과를 실제로 쓰이는 제품·기술로 만들기',{D:1}],
+['I','세포 배양 조건을 바꿔 가며 세포 상태를 관리하기',{T_cell:1}],
+['I','새로운 생체 소재의 강도나 분해 속도를 시험하기',{T_mat:1}],
+['I','통계로 실험 결과가 우연인지 아닌지 확인하기',{T_data:1}],
+['I','희귀 질환 환자를 위한 치료법 연구',{A_med:1}],
+['I','발효나 배양 공정의 생산 수율을 높이기',{A_ind:1}],
+['I','기후 변화에 강한 작물을 개발하기',{A_agri:1}],
+['I','사람들이 직접 써 보고 반응하는 제품 만들기',{A_cons:1}],
+['I','바이러스가 세포 안으로 들어가는 과정 연구',{S_micro:1}],
+['I','혈액·조직처럼 사람에게서 얻은 시료 분석',{S_human:1}],
+['I','식물 유전자를 바꿔 새 품종 만들기',{S_plant:1}],
+['I','항체나 단백질 약의 구조를 개선하기',{X_mol:1}],
+['I','면역세포가 암세포를 더 잘 찾도록 유전자 회로를 넣기',{X_cell:1}],
+['I','mRNA나 바이러스 벡터로 유전자를 전달하는 기술',{X_gene:1}],
+['I','질병 위험을 미리 알아내는 검사 개발',{V_prev:1}],
+['I','기존 치료가 듣지 않는 환자를 위한 대안 찾기',{V_treat:1}],
+['I','같은 약이 왜 사람마다 다르게 듣는지 원인을 찾기',{M:1}],
+['I','원하는 성질을 가진 효소나 미생물을 새로 만들어 내기',{D:1}],
+['I','세포나 동물 모델로 실험 결과를 확인하기',{T_cell:1}],
+['I','진단 키트나 측정 장비의 정확도를 높이기',{T_mat:1}],
+['I','AI나 모델로 생물의 반응을 예측하기',{T_data:1}],
+['I','병원 현장의 문제를 연구로 해결하기',{A_med:1}],
+['I','바이오 기술로 새로운 산업 소재를 만들기',{A_ind:1}],
+['I','환경 오염 물질을 생물로 분해하기',{A_agri:1}],
+['I','건강기능식품의 효능을 검증하기',{A_cons:1}],
+['I','쓸모 있는 미생물을 찾아 키우기',{S_micro:1}],
+['I','실험동물로 사람의 질병을 재현하는 연구',{S_human:1}],
+['I','숲·바다 생태계의 생물 다양성 조사하기',{S_plant:1}],
+['I','질병 표적에 붙는 새로운 화합물 찾기',{X_mol:1}],
+['I','세포 치료제를 안전하게 대량으로 만드는 방법 찾기',{X_cell:1}],
+['I','환자의 유전 정보를 읽어 맞춤 치료를 고르기',{X_gene:1}],
+['I','공중보건 정책에 쓰일 근거 만들기',{V_prev:1}],
+['I','치료 후 환자의 회복을 돕는 연구',{V_treat:1}],
+['E','연구 주제를 내가 직접 정하는 일',{E_auto:1}],
+['E','정년까지 오래 다닐 수 있는 직장',{E_stab:1}],
+['E','마감에 맞춰 빠르게 결과를 내는 일',{E_speed:1}],
+['E','성과를 내면 그만큼 보상을 더 받는 구조',{E_pay:1}],
+['E','한 사람이 연구·기획·발표를 모두 맡는 것',{E_multi:1}],
+['E','내 일이 국가나 사회 전체에 도움이 되는 것',{E_public:1}],
+['E','환자를 직접 만나거나 가까이에서 일하는 것',{E_clin:1}],
+['E','결과를 내 이름으로 발표하는 일',{E_auto:1}],
+['E','급여가 크게 흔들리지 않는 직장',{E_stab:1}],
+['E','몇 달 안에 성과가 보이는 프로젝트',{E_speed:1}],
+['E','회사가 크면 나도 함께 크게 보상받는 구조(스톡옵션 등)',{E_pay:1}],
+['E','정해진 역할 밖의 일도 해 보는 것',{E_multi:1}],
+['E','이익보다 공공의 목적이 우선인 조직',{E_public:1}],
+['E','병원 현장의 데이터와 시료로 연구하는 것',{E_clin:1}],
+['E','일하는 시간과 방식을 스스로 정하는 일',{E_auto:1}],
+['E','회사가 망할 걱정이 적은 곳',{E_stab:1}],
+['E','변화가 빠르고 매일 새 일이 생기는 환경',{E_speed:1}],
+['E','연봉 협상으로 내 몸값을 올리는 것',{E_pay:1}],
+['E','작은 팀에서 회사의 방향에 직접 영향을 주는 것',{E_multi:1}],
+['E','정부 정책이나 국가 과제와 연결된 일',{E_public:1}],
+['E','의사·간호사와 함께 일하는 것',{E_clin:1}],
+['E','상사의 지시보다 내 판단으로 움직이는 환경',{E_auto:1}],
+['E','정해진 절차와 제도가 잘 갖춰진 곳',{E_stab:1}],
+['E','빠른 결정이 필요한 상황에서 일하기',{E_speed:1}],
+['E','고정급보다 성과급 비중이 큰 것',{E_pay:1}],
+['E','여러 부서의 일을 두루 경험하는 것',{E_multi:1}],
+['E','누구나 쓸 수 있게 결과를 공개하는 일',{E_public:1}],
+['E','내 연구가 환자에게 바로 쓰이는 것을 보는 것',{E_clin:1}],
+['W','더 맞는 실험','작은 결과를 매일 확인하는 실험','몇 주 걸려도 큰 결과가 한 번에 나오는 실험',{W_slow:1}],
+['W','덜 힘든 일','한 실험을 완벽하게 다듬어 재현성 높이기','매번 새로운 조건을 시도하기',{W_vary:1}],
+['W','실험 결과가 예상과 다르게 나왔다면, 다음 날 실제로 하는 일','데이터를 다시 보며 원인을 좁힌 뒤 한 조건만 정확히 다시 한다','조건을 여러 개 바꿔 한꺼번에 돌려 보고 되는 쪽을 찾는다',{W_vary:1}],
+['W','더 맞는 방식','검증된 프로토콜을 정확히 수행','프로토콜을 직접 설계',{W_design:1}],
+['W','더 맞는 실험 재료','생쥐 같은 실험동물을 쓰는 연구','동물 없이 세포나 시료만 쓰는 연구',{W_animal:-1}],
+['W','일하고 싶은 공간','보호구를 갖추고 들어가는 고위험 생물안전 시설(BSL-2·3)','보호구 부담이 적은 일반 실험실',{W_bsl:-1}],
+['J','더 보람 있는 일','아무도 안 해본 걸 처음 해보기','정해진 기준을 틀림없이 지키기',{J_std:1}],
+['J','더 편한 일','실험대에서 직접 데이터 만들기','문서와 보고서로 과정을 검토하고 관리하기',{J_docs:1}],
+['J','더 맞는 하루','실험실 안에서 깊이 일하기','다른 부서·고객·기관과 소통하며 일하기',{J_people:1}],
+['J','더 끌리는 규모','실험실 규모로 작게, 다양하게','큰 설비로 대량 생산을 관리',{J_scale:1}],
+['J','더 끌리는 일','데이터와 근거로 차분히 설명하기','고객을 설득해 계약을 따내기',{J_sell:1}],
+['J','더 재미있는 분석','실험 결과 분석','시장 규모와 경쟁사 분석',{J_biz:1}],
+['J','더 맞는 근무 형태','주로 한곳에서 일하기','병원·고객사로 자주 외근·출장 다니기',{J_field:1}],
+['J','더 편한 일','새 방법을 시도하기','법·규정·가이드라인을 읽고 맞추기',{J_reg:1}],
+['J','더 맞는 일','손으로 하는 실험·검사','컴퓨터로 하는 분석',{J_hands:-1}]];
+
+const GRP=[['기초과학',0],['응용과학',8]];
+const CMAP=[[27,63,216],[226,230,240],[247,181,0]],cmap=t=>{t=Math.max(0,Math.min(1,t));const k=t<.5?0:1,u=t<.5?t*2:(t-.5)*2,a=CMAP[k],b=CMAP[k+1];return 'rgb('+[0,1,2].map(i=>Math.round(a[i]+(b[i]-a[i])*u)).join(',')+')'};
+const RARE=new Set(['18|0','18|1','18|4','5|2','6|4','9|4','10|4','17|4']);
+const F=[
+['분자·세포생물학',{M:1,T_cell:.8,X_gene:.2,W_slow:.4,W_design:.3}],
+['유전학·유전체학',{M:.9,T_data:.5,T_cell:.4,X_gene:.5,W_slow:.3}],
+['미생물학',{M:.8,S_micro:1,T_cell:.5,A_ind:.2,W_slow:-.3}],
+['바이러스학',{M:.8,S_micro:.8,A_med:.4,T_cell:.4,W_bsl:1}],
+['면역학',{M:.9,S_human:.8,A_med:.5,T_cell:.6,W_animal:.7}],
+['신경과학',{M:1,S_human:.7,W_animal:.8,W_slow:.5}],
+['식물·생태·환경',{M:.8,S_plant:1,A_agri:.7,W_slow:.4}],
+['바이오인포매틱스',{M:1,T_data:1,T_cell:-.3,S_micro:.2,W_slow:-.5}],
+['바이오인포매틱스',{D:.6,T_data:1,A_med:.4,T_cell:-.3,W_slow:-.5}],
+['합성생물학',{D:1,T_cell:.5,S_micro:.5,X_gene:.6,A_ind:.4,W_design:.6,W_vary:.4}],
+['바이오공정',{D:.7,A_ind:1,T_cell:.3,J_scale:.7,W_vary:-.5}],
+['바이오소재·조직공학',{D:.9,T_mat:1,T_cell:.4,A_med:.5,W_design:.4}],
+['바이오센서·진단',{D:.9,T_mat:.9,A_med:.5,V_prev:.3,W_slow:-.4}],
+['신약개발·약리',{D:.6,A_med:1,X_mol:1,V_treat:.6,W_animal:.5}],
+['항체·단백질 의약품',{D:.8,A_med:1,X_mol:.8,S_human:.4,V_treat:.5,W_design:.3,W_vary:-.3}],
+['세포·유전자치료제',{D:1,M:.4,A_med:1,X_cell:1,X_gene:.7,T_cell:.8,T_data:.3,V_treat:.6,W_design:.4}],
+['백신',{D:.7,A_med:.8,V_prev:1,S_micro:.6,S_human:.3,W_bsl:.4}],
+['농업·식품·해양',{D:.6,A_agri:1,S_plant:.6,A_ind:.3,W_slow:.3}],
+['화장품 바이오',{D:.6,A_cons:1,T_mat:.4,S_human:.3,W_slow:-.3}]];
+const P=[['대학',{E_auto:1,E_public:.4,E_stab:-.4,E_speed:-.4,E_pay:-.3}],['정부출연연구소',{E_stab:1,E_public:1,E_auto:.4,E_speed:-.3,E_pay:-.3}],['대기업',{E_stab:.8,E_pay:.4,E_speed:.4,E_multi:-.6,E_auto:-.4}],['벤처',{E_multi:1,E_pay:.8,E_speed:.8,E_stab:-.8,E_auto:.3}],['병원',{E_clin:1,E_public:.5,E_stab:.5,E_auto:-.2}]];
+const PS=['대학','정부출연','대기업','벤처','병원'];
+const J=[['연구개발',{J_std:-1,J_docs:-.4,W_design:.5,J_scale:-.4}],['공정개발',{J_scale:.6,W_design:.4,W_vary:-.3,J_std:.2}],['데이터·바이오인포',{J_hands:-1,J_docs:.2,W_slow:-.3}],['생산(제조)',{J_scale:1,J_std:.6,J_hands:.5}],['QC(품질관리)',{J_std:1,J_hands:.8,W_vary:-.5}],['QA(품질보증)',{J_std:1,J_docs:1,J_reg:.6}],['RA(인허가)',{J_reg:1,J_docs:.8,J_people:.3}],['임상개발',{J_field:.8,J_people:.6,J_docs:.5,J_reg:.4}],['사업개발·기술이전',{J_biz:1,J_people:.8,J_sell:.4}],['영업',{J_sell:1,J_field:1,J_people:.8}],['마케팅',{J_biz:1,J_people:.5,J_sell:.4}],['학술(MSL)',{J_people:.8,J_field:.5,J_docs:.3,J_std:-.3}]];
+const DEMO=[4,5,5,2,4,5,2,1,2,3,5,1,3,5,4,3,5,4,5,5,2,4,5,2,1,2,3,5,1,3,5,4,3,5,4,5,5,2,4,5,2,1,2,3,5,1,3,5,4,3,5,4,5,5,2,4,5,2,1,2,3,5,1,3,5,4,3,5,3,3,4,4,5,3,3,3,3,4,4,5,3,3,3,3,4,4,5,3,3,3,3,4,4,5,3,3,-1,-1,-2,1,1,1,1,1,1,0,-1,-1,0,1,-1];
+const N=Q.length;const isU=q=>q.length===3;
+let A=Array(Q.length).fill(null),fb=[null,null,null],t0=null,sent=false;
+try{const s=JSON.parse(localStorage.getItem('biofit10')||'null');if(s&&s.A&&s.A.length===Q.length){A=s.A;if(s.fb&&s.fb.length===3)fb=s.fb;sent=!!s.sent}}catch(e){}
+const $=id=>document.getElementById(id);
+const dots=i=>'<div class="dots" role="group" aria-label="A와 B 사이 선택">'+[-2,-1,0,1,2].map(v=>`<button data-n="q" data-i="${i}" data-v="${v}" aria-pressed="${A[i]===v}" aria-label="${['A에 매우 가까움','A에 가까움','반반','B에 가까움','B에 매우 가까움'][v+2]}"></button>`).join('')+'</div>';
+const usc=i=>'<div class="scale" role="group" aria-label="1 전혀 ~ 5 매우"><span>전혀</span>'+[1,2,3,4,5].map(v=>`<button data-n="q" data-i="${i}" data-v="${v}" aria-pressed="${A[i]===v}">${v}</button>`).join('')+'<span>매우</span></div>';
+const sc=(i,val,lo='전혀 아니다',hi='매우 그렇다')=>'<span>'+lo+'</span>'+[1,2,3,4,5].map(v=>`<button data-n="f" data-i="${i}" data-v="${v}" aria-pressed="${val===v}">${v}</button>`).join('')+'<span>'+hi+'</span>';
+function renderQs(){let n=0;$('qs').innerHTML=SEC.map(([k,h,d])=>'<div class="sec" id="sec-'+k+'"><h2>'+h+'</h2><p>'+d+'</p>'+Q.map((q,i)=>{if(q[0]!==k)return'';if(isU(q))return`<div class="q"><p class="qt">${++n}. ${q[1]}</p>${usc(i)}</div>`;return`<div class="q"><p class="qt">${++n}. ${q[1]}</p><div class="bi"><div class="a">${q[2]}</div>${dots(i)}<div class="b">${q[3]}</div></div></div>`}).join('')+'</div>'+(k==='I'?'<div class="s1" id="s1res"></div>':'')).join('');
+$('fb1').innerHTML=sc(0,fb[0]);$('fb2').innerHTML=sc(1,fb[1]);$('fb0').innerHTML=sc(2,fb[2],'매우 불만족','매우 만족');}
+function user(){const s={},c={};Q.forEach((q,i)=>{if(A[i]==null)return;const w=isU(q)?q[2]:q[4],v=isU(q)?(A[i]-3)/2:A[i]/2;for(const k in w){s[k]=(s[k]||0)+w[k]*v;c[k]=(c[k]||0)+1}});for(const k in s)s[k]/=c[k];return s}
+function fit(p,u,keep){let n=0,d=0;for(const k in p){if(!keep(k)||u[k]==null)continue;n+=p[k]*u[k];d+=Math.abs(p[k])}return d?(n/d+1)*50:null}
+const isI=k=>/^(M|D|T_|A_|S_|X_|V_)/.test(k),isW=k=>k.startsWith('W_'),isE=k=>k.startsWith('E_');
+function avg(a){a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y)/a.length:null}
+const cl=x=>Math.max(0,Math.min(100,x));
+function score(){const u=user(),R=[];
+F.forEach((f,i)=>{let si=fit(f[1],u,isI);const sw=fit(f[1],u,isW),sf=si==null?sw:sw==null?si:.75*si+.25*sw;
+P.forEach((p,j)=>{const se=fit(p[1],u,isE);let t=sf==null&&se==null?null:sf==null?se:se==null?sf:.6*sf+.4*se;R.push({i,j,si,sw,se,rare:RARE.has(i+'|'+j),t:t==null?null:cl(t)})})});
+const JR=J.map(j=>fit(j[1],u,k=>k.startsWith('J_')||isW(k)));return{u,R,JR}}
+function reasons(r,u){const prof={...F[r.i][1],...P[r.j][1]},c=[];for(const k in prof)if(u[k]!=null&&Math.abs(u[k])>.2)c.push([k,prof[k]*u[k]]);c.sort((a,b)=>b[1]-a[1]);const lab=k=>DIM[k][u[k]>0?0:1];return{good:c.filter(x=>x[1]>0).slice(0,2).map(x=>lab(x[0])),bad:c.filter(x=>x[1]<-.1).slice(-1).map(x=>lab(x[0]))}}
+const r0=x=>x==null?'–':Math.round(x);
+function draw(){const done=A.filter(x=>x!=null).length,{u,R,JR}=score();$('prog').textContent=done+' / '+N+' 응답';$('pbi').style.width=(done/N*100).toFixed(1)+'%';gate();
+const nI=Q.filter((q,i)=>q[0]==='I'&&A[i]!=null).length,nIall=Q.filter(q=>q[0]==='I').length,nE=Q.filter((q,i)=>q[0]==='E'&&A[i]!=null).length,envOn=nE>=7;
+const FR=F.map((f,i)=>({i,s:fit(f[1],u,isI)})).filter(x=>x.s!=null).sort((a,b)=>b.s-a.s);
+$('s1res').innerHTML=nI<nIall?'<h3>1단계 결과</h3><p class="note">1단계 '+nIall+'문항 중 '+nI+'개에 답했어요. 모두 답하면 나에게 맞는 분야 순위가 여기에 나와요.</p>':'<h3>1단계 결과 · 나에게 맞는 분야</h3><ol>'+FR.slice(0,5).map(x=>'<li>'+F[x.i][0]+(x.i===7?' (기초)':x.i===8?' (응용)':'')+' · '+r0(x.s)+'</li>').join('')+'</ol><p class="note" style="margin-bottom:10px">2단계까지 하면 이 분야들이 대학, 정부출연연구소, 대기업, 벤처, 병원 중 어디와 잘 맞는지 플레이트가 채워지고, 12개 직무 적합도도 나와요.</p><button class="btn pri" type="button" id="go2">2단계 시작</button>';
+const g2=$('go2');if(g2)g2.onclick=()=>$('sec-E').scrollIntoView({behavior:'smooth'});
+$('saveimg').disabled=!envOn;
+const ready=envOn,best=ready?R.filter(r=>r.t!=null&&!r.rare).sort((a,b)=>b.t-a.t):[],top=best[0];
+let h='<div></div>'+PS.map(p=>'<div class="ph">'+p+'</div>').join('');
+F.forEach((f,i)=>{const g=GRP.find(x=>x[1]===i);if(g)h+='<div class="grp">'+g[0]+'</div>';h+='<div class="fl">'+f[0]+'</div>';
+P.forEach((p,j)=>{const r=R[i*P.length+j],on=ready&&r.t!=null,pct=on?cl((r.t-35)/50*100):0;h+=`<div class="w${on&&r===top?' top':''}${r.rare?' rare':''}${on?'':' wait'}" title="${f[0]} × ${p[0]}${r.rare?' (국내 일자리가 드문 조합)':''}" style="background:${cmap(pct/100)};color:${pct>=25?'#111827':'#fff'}">${on?r0(r.t):''}</div>`})});
+$('pg').innerHTML=h;
+$('jobs').innerHTML=J.map((j,k)=>{const v=ready?JR[k]:null;return`<div class="jr"><span>${j[0]}</span><div class="tr"><i style="width:${v==null?0:v.toFixed(0)}%"></i></div><b>${r0(v)}</b></div>`}).join('');
+if(!ready){$('res').innerHTML='<p class="note">'+(nI>=nIall?'1단계 분야 순위는 질문 목록의 1단계 결과에서 볼 수 있어요. ':'')+'2단계 근무 환경 문항에 7개 이상 답하면 플레이트가 채워지기 시작해요.</p>';$('barT').textContent=FR.length&&nI>=nIall?'1단계 1위 분야: '+F[FR[0].i][0]+' · 2단계를 하면 플레이트가 채워져요':'질문에 답하면 결과가 여기 표시됩니다';return}
+$('res').innerHTML='<h3>잘 맞는 조합</h3>'+best.slice(0,3).map(r=>{const z=reasons(r,u);return`<div class="pick"><h3>${F[r.i][0]} × ${P[r.j][0]}<span>${r0(r.t)}</span></h3><div class="sub"><span>흥미 ${r0(r.si)}</span><span>작업 방식 ${r0(r.sw)}</span><span>환경 ${r0(r.se)}</span></div>${z.good.length?'<p class="ok">맞는 점: '+z.good.join(', ')+'</p>':''}${z.bad.length?'<p class="warn">살펴볼 점: '+z.bad.join(', ')+'</p>':''}</div>`}).join('')+(done<N?'<p class="note">아직 '+(N-done)+'개 질문이 남아 있어 결과가 바뀔 수 있습니다.</p>':'');
+const jb=JR.map((v,k)=>[v,k]).filter(x=>x[0]!=null).sort((a,b)=>b[0]-a[0])[0];
+$('barT').textContent='가장 잘 맞음: '+F[top.i][0]+' × '+P[top.j][0]+' '+r0(top.t)+(jb?' · 직무 '+J[jb[1]][0]:'');}
+function save(){try{localStorage.setItem('biofit10',JSON.stringify({A,fb,sent}))}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const n=b.dataset.n,v=+b.dataset.v;
+if(n==='q'){const i=+b.dataset.i;A[i]=A[i]===v?null:v;if(!t0)t0=Date.now();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===A[i])))}
+else{const i=+b.dataset.i;fb[i]=fb[i]===v?null:v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===fb[i])))}
+save();draw()});
+$('demo').onclick=()=>{A=DEMO.slice();save();renderQs();draw()};
+$('bg2').innerHTML='<option value="">선택</option>'+[...new Set(F.map(f=>f[0]))].map(n=>'<option>'+n+'</option>').join('')+'<option>기타</option>';
+const sbtn=$('submit'),smsg=$('smsg');
+const say=(t,k)=>{smsg.textContent=t;smsg.className='msg'+(k?' '+k:'')};
+const markSent=()=>{sbtn.disabled=true;sbtn.textContent='제출 완료';$('shint').textContent='';say('제출됐어요. 참여해 주셔서 고마워요! 다시 하려면 위의 "처음부터"를 누르세요.','done')};
+function missing(){const m=[];
+const q=A.filter(x=>x==null).length;if(q)m.push('질문 '+q+'개');
+const b=['bg1','bg2','bg3','bg4'].filter(id=>!$(id).value).length+(fb[2]==null?1:0);if(b)m.push('배경 '+b+'개');
+const f=(fb[0]==null?1:0)+(fb[1]==null?1:0);if(f)m.push('파일럿 피드백 '+f+'개');
+if(!$('agree').checked)m.push('저장 동의');if($('notify').checked&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()))m.push('알림 받을 이메일');return m}
+function gate(){if(sent)return;const m=missing();sbtn.disabled=m.length>0;$('shint').textContent=m.length?'제출하려면 남은 항목을 채워 주세요: '+m.join(', ')+' (의견 칸은 선택)':'모두 채웠어요. 제출할 수 있어요.'}
+['bg1','bg2','bg3','bg4','agree'].forEach(id=>$(id).addEventListener('change',gate));
+$('notify').addEventListener('change',()=>{$('email').hidden=!$('notify').checked;if(!$('notify').checked)$('email').value='';gate()});$('email').addEventListener('input',gate);
+if(sent)markSent();
+$('reset').onclick=()=>{A=Array(Q.length).fill(null);fb=[null,null,null];t0=null;sent=false;$('memo').value='';['bg1','bg2','bg3','bg4'].forEach(id=>$(id).value='');$('agree').checked=false;$('notify').checked=false;$('email').value='';$('email').hidden=true;sbtn.textContent='제출하기';say('');save();renderQs();draw()};
+sbtn.onclick=()=>{
+const m=missing();if(m.length){say('남은 항목이 있어요: '+m.join(', '),'err');return}
+const bg=['bg1','bg2','bg3','bg4'].map(id=>$(id).value);
+const{R,JR}=score(),b=R.filter(r=>r.t!=null&&!r.rare).sort((a,b)=>b.t-a.t).slice(0,3);
+const payload={version:'v1.1',agree:true,
+answers:A.slice(),
+top:b.map(r=>F[r.i][0]+' × '+P[r.j][0]+' '+r0(r.t)),
+jobs:J.map((j,k)=>JR[k]==null?'':Math.round(JR[k])),
+status:bg[0],field:bg[1],place:bg[2],role:bg[3],satisfaction:fb[2],
+clarity:fb[0]??'',fit:fb[1]??'',memo:$('memo').value.trim().slice(0,1000),
+notifyEmail:$('notify').checked?$('email').value.trim().slice(0,120):'',
+minutes:t0?Math.round((Date.now()-t0)/60000):''};
+sbtn.disabled=true;sbtn.textContent='저장하는 중…';say('');
+const done=()=>{sent=true;save();markSent()},fail=err=>{sbtn.disabled=false;sbtn.textContent='제출하기';say('저장하지 못했어요. 잠시 뒤 다시 눌러 주세요. ('+String(err&&err.message||err).slice(0,120)+')','err')};
+if(typeof google!=='undefined'&&google.script&&google.script.run){google.script.run.withSuccessHandler(done).withFailureHandler(fail).saveResponse(payload)}
+else{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(r=>r.json()).then(j=>{if(j&&j.ok)done();else fail(new Error(j&&j.error||'저장 실패'))}).catch(fail)}};
+const p2=n=>String(n).padStart(2,'0'),P_=P;
+const mixc=(a,b,t)=>'rgb('+[0,1,2].map(i=>Math.round(a[i]+(b[i]-a[i])*t)).join(',')+')';
+async function makeImage(){
+try{await document.fonts.ready}catch(e){}
+const{R,JR}=score(),best=R.filter(r=>r.t!=null&&!r.rare).sort((a,b)=>b.t-a.t),top=best[0];
+const done=A.filter(x=>x!=null).length;
+const FF='"IBM Plex Sans KR",system-ui,sans-serif',W=1080,P=56,RH=46,GH=44;
+const H=P+150+50+F.length*RH+GRP.length*GH+40+60+3*92+40+60+J.length*46+80;
+const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+const ink='#111827',mute='#5b6474',line='#dde2ea',well=[238,241,246],blue=[27,63,216];
+const rr=(X,Y,w,h,r,fill)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();x.fillStyle=fill;x.fill()};
+const T=(s,X,Y,size,col,wt,al)=>{x.font=(wt||400)+' '+size+'px '+FF;x.fillStyle=col;x.textAlign=al||'left';x.fillText(s,X,Y)};
+x.fillStyle='#fff';x.fillRect(0,0,W,H);
+const d=new Date(),ds=d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes());
+let y=P+40;T('바이오 진로 적합도 검사 결과',P,y,42,ink,700);
+y+=44;T(ds+'  ·  파일럿 v1.1  ·  응답 '+done+' / '+N,P,y,22,mute);
+y+=46;const px=[540,640,740,840,940];
+rr(P,y,W-2*P,50+F.length*RH+GRP.length*GH+24,22,'#e6eaf1');
+y+=36;PS.forEach((s,j)=>T(s,px[j],y,17,mute,500,'center'));
+y+=14;
+F.forEach((f,i)=>{const g=GRP.find(z=>z[1]===i);if(g){y+=GH-8;T(g[0],P+24,y,18,mute,700);x.fillStyle=line;x.fillRect(P+24,y+8,W-2*P-48,1);y+=8}
+y+=RH;T(f[0],P+24,y-14,21,ink,500);
+P_.forEach((p,j)=>{const r=R[i*P_.length+j],t=r.t==null?0:Math.max(0,Math.min(1,(r.t-35)/50));x.beginPath();x.arc(px[j],y-21,19,0,7);x.fillStyle=r.rare?'#f4f5f7':cmap(t);x.fill();if(r.rare){x.setLineDash([4,4]);x.lineWidth=1.5;x.strokeStyle='#b8bfcb';x.stroke();x.setLineDash([])}
+if(r===top){x.lineWidth=4;x.strokeStyle=ink;x.beginPath();x.arc(px[j],y-21,24,0,7);x.stroke()}
+if(r.t!=null)T(String(Math.round(r.t)),px[j],y-14,18,t<.25?'#fff':ink,500,'center')})});
+y+=80;T('잘 맞는 조합',P,y,28,ink,700);y+=12;
+best.slice(0,3).forEach((r,k)=>{y+=92;x.fillStyle=line;x.fillRect(P,y-80,W-2*P,1);
+T((k+1)+'. '+F[r.i][0]+' × '+P_[r.j][0],P,y-38,26,ink,700);T(String(Math.round(r.t)),W-P,y-38,30,'#1b3fd8',700,'right');
+T('흥미 '+r0(r.si)+'   작업 방식 '+r0(r.sw)+'   환경 '+r0(r.se),P,y-6,20,mute)});
+y+=70;T('직무 적합도',P,y,28,ink,700);y+=10;
+J.forEach((j,k)=>{y+=46;const v=JR[k]??0;T(j[0],P,y,21,ink,500);rr(P+260,y-16,W-2*P-340,14,7,'#eef1f6');rr(P+260,y-16,Math.max(14,(W-2*P-340)*v/100),14,7,'#1b3fd8');T(r0(JR[k]),W-P,y,21,ink,500,'right')});
+y+=56;T('채점 기준은 아직 가설 단계이며, 결과는 지금의 우선순위를 반영합니다.',P,y,18,mute);
+return{url:c.toDataURL('image/png'),name:'bio-career-result_'+d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'.png'}}
+$('saveimg').onclick=async()=>{const b=$('saveimg');b.disabled=true;try{const{url,name}=await makeImage();
+try{const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+$('ovimg').src=url;$('ov').hidden=false}catch(e){say('이미지를 만들지 못했어요.','err')}b.disabled=false};
+$('ovclose').onclick=()=>{$('ov').hidden=true};
+renderQs();draw();
+}
+</script>
+</body>
+</html>

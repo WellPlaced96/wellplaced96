@@ -368,7 +368,7 @@ if(!ready){$('res').innerHTML='<p class="note">질문에 6개 이상 답하면 �
 $('res').innerHTML='<h3>잘 맞는 조합</h3>'+best.slice(0,3).map(r=>{const z=reasons(r,u);return`<div class="pick"><h3>${F[r.i][0]} × ${P[r.j][0]}<span>${r0(r.t)}</span></h3><div class="sub"><span>흥미 ${r0(r.si)}</span><span>작업 방식 ${r0(r.sw)}</span><span>환경 ${r0(r.se)}</span></div>${z.good.length?'<p class="ok">맞는 점: '+z.good.join(', ')+'</p>':''}${z.bad.length?'<p class="warn">살펴볼 점: '+z.bad.join(', ')+'</p>':''}</div>`}).join('')+(done<N?'<p class="note">아직 '+(N-done)+'개 질문이 남아 있어 결과가 바뀔 수 있습니다.</p>':'');
 const jb=JR.map((v,k)=>[v,k]).filter(x=>x[0]!=null).sort((a,b)=>b[0]-a[0])[0];
 $('barT').textContent='가장 잘 맞음: '+F[top.i][0]+' × '+P[top.j][0]+' '+r0(top.t)+(jb?' · 직무 '+J[jb[1]][0]:'');}
-function save(){try{localStorage.setItem('biofit4',JSON.stringify({A,fb,sent}))}catch(e){}}
+function save(){if(window.__pv)return;try{localStorage.setItem('biofit4',JSON.stringify({A,fb,sent}))}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const n=b.dataset.n,v=+b.dataset.v;
 if(n==='q'){const i=+b.dataset.i;A[i]=A[i]===v?null:v;if(!t0)t0=Date.now();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===A[i])))}
 else{const i=+b.dataset.i;fb[i]=fb[i]===v?null:v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===fb[i])))}
@@ -455,7 +455,19 @@ $('dl').onclick=()=>$('saveimg').click();
 $('skipdl').onclick=()=>{$('rmsg').innerHTML='참여해 주셔서 고마워요! 결과는 이 화면에서 언제든 다시 볼 수 있어요. <a href="/">처음 화면으로</a>';$('skipdl').hidden=true};
 if(!/[?&]demo/.test(location.search))$('demo').hidden=true;
 document.addEventListener('click',()=>setTimeout(stUp,0));document.addEventListener('change',()=>setTimeout(stUp,0));
-stUp();if(sent)showResult();
+stUp();if(sent&&!new URLSearchParams(location.search).has('preview'))showResult();
+const PV=new URLSearchParams(location.search);
+if(PV.has('preview')){window.__pv=true;
+const pick=(arr,name)=>name?arr.find(x=>x[0]===name)||null:null,prof={};
+const add=o=>{if(o)for(const k in o[1])prof[k]=(prof[k]||0)+o[1][k]};
+const tf=pick(F,PV.get('field')),tp=pick(P,PV.get('path')),tj=pick(J,PV.get('job'));add(tf);add(tp);add(tj);
+const any=Object.keys(prof).length>0;
+A=Q.map((q,i)=>{if(!any)return DEMO[i];const w=isU(q)?q[2]:q[4];let s=0;for(const k in w)s+=(prof[k]||0)*w[k];
+return isU(q)?(s>.05?5:s<-.05?1:3):(s>.05?2:s<-.05?-2:0)});
+renderQs();document.body.classList.add('done');draw();
+$('rmsg').textContent='미리보기 화면이에요. 응답은 저장되지 않아요.'+(any?' (목표: '+[tf&&tf[0],tp&&tp[0],tj&&tj[0]].filter(Boolean).join(' · ')+')':' (예시 응답)');
+$('skipdl').hidden=true;}
+
 }
 </script>
 </body>

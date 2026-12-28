@@ -71,7 +71,7 @@ header .btn{min-height:40px;padding:0 14px;font-size:14px;background:var(--blue)
 .hero .meta{margin-top:18px;font-size:14px;color:#aebcf3}
 .bigplate{background:#e6eaf1;border-radius:28px;padding:clamp(14px,2.4vw,26px);box-shadow:0 30px 60px -30px rgb(0 0 0/.6)}
 .grid96{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,.8vw,9px)}
-.grid96 i{aspect-ratio:1;border-radius:50%;background:#f3f5f9;box-shadow:inset 0 2px 4px rgb(0 0 0/.15);transition:background 2.4s}
+.grid96 i{aspect-ratio:1;border-radius:50%;background:#f3f5f9;box-shadow:inset 0 2px 4px rgb(0 0 0/.15);transition:background 1.4s}
 .grid96 i.top{outline:3px solid #111827;outline-offset:2px}
 .plabel{display:flex;justify-content:space-between;color:#5b6474;font-size:12px;margin-top:10px}
 </style>
@@ -272,7 +272,8 @@ const CMAP=[[27,63,216],[226,230,240],[247,181,0]],cmap=t=>{t=Math.max(0,Math.mi
 const g=document.getElementById('g96'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hot={14:0.5,15:1,16:0.55,17:0.45,20:0.3,25:0.45,26:0.7,27:0.7,28:0.65,29:0.5,38:0.6,39:0.75,40:1,41:0.55,52:0.7,53:0.6,56:0.25,64:0.6,65:1,66:0.5,77:0.6,78:0.7,79:0.5,90:0.45};
 const cells=Array.from({length:96},(_,i)=>{const e=document.createElement('i');g.appendChild(e);return e});
-const paint=(on)=>cells.forEach((e,i)=>{const t=on?(hot[i]||0):0;e.style.background=t?cmap(t):'#f3f5f9';e.classList.toggle('top',on&&i===40)});
+const order=Object.keys(hot).map(Number).sort((a,b)=>hot[b]-hot[a]||(a===40?-1:b===40?1:a-b));
+const paint=(on)=>cells.forEach((e,i)=>{const t=on?(hot[i]||0):0;const r=order.indexOf(i);e.style.transitionDelay=on&&r>=0?(r*110)+'ms':'0ms';e.style.background=t?cmap(t):'#f3f5f9';e.classList.toggle('top',on&&i===40)});
 if(reduce)paint(true);else{paint(false);setTimeout(()=>paint(true),1200)}
 const M=[['기초과학',[['분자·세포생물학',[57,54,63]],['미생물학',[58,54,63]],['바이오인포매틱스',[61,58,67]],['신경과학',[42,38,47],2]]],['응용과학',[['합성생물학',[65,62,71]],['바이오소재·조직공학',[65,62,71]],['세포·유전자치료제',[47,44,53]],['화장품 바이오',[52,48,57],0]]]];
 let h='';M.forEach(([gn,rows])=>{h+='<div class="mg">'+gn+'</div>';rows.forEach(([n,s,r])=>{h+='<div class="mr"><span>'+n+'</span>'+s.map((v,j)=>{const t=Math.max(0,Math.min(1,(v-35)/45)),rare=(r===j)||(r===0&&j===1);const top=n==='합성생물학'&&j===2;return '<span class="mw'+(top?' top':'')+(rare?' rare':'')+'" style="background:'+cmap(t)+';color:'+(t>=.25?'#111827':'#fff')+'">'+v+'</span>'}).join('')+'</div>'})});

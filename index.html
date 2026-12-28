@@ -293,7 +293,25 @@ const hold=()=>{held=true;clearTimeout(timer);timer=setTimeout(()=>{held=false;p
 ['prev','next'].forEach(id=>document.getElementById(id).addEventListener('click',hold));
 tr.addEventListener('scroll',()=>{if(held&&tr.scrollLeft>=half())tr.scrollLeft-=half()},{passive:true});
 const loop=ts=>{if(!held){if(last){pos+=SPEED*(ts-last)/1000;if(pos>=half())pos-=half();tr.scrollLeft=pos}last=ts}else last=0;requestAnimationFrame(loop)};
-if(!reduce)requestAnimationFrame(loop);
+const onSeen=(el,fn)=>{if(!el)return;if(!('IntersectionObserver' in window)){fn();return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn()}},{threshold:.5});io.observe(el)};
+if(!reduce)onSeen(document.getElementById('reviews'),()=>requestAnimationFrame(loop));
+const sym=document.querySelector('#why .symbig');
+if(sym&&!reduce){
+  const all=[...sym.querySelectorAll('circle,path')];
+  const neck=all.find(e=>e.tagName==='circle'&&e.getAttribute('cx')==='120');
+  const star=all.find(e=>e.tagName==='path');
+  const rank={'#ead290':0,'#e6dcc0':0,'#5671e3':1,'#1b3fd8':2};
+  const left=all.filter(e=>e.tagName==='circle'&&+e.getAttribute('cx')<120).sort((a,b)=>(rank[a.getAttribute('fill')]??3)-(rank[b.getAttribute('fill')]??3)||(+a.getAttribute('cx'))-(+b.getAttribute('cx')));
+  const right=all.filter(e=>e.tagName==='circle'&&+e.getAttribute('cx')>120).sort((a,b)=>(+a.getAttribute('cx'))-(+b.getAttribute('cx')));
+  all.forEach(e=>{e.style.opacity='.12';e.style.transition='opacity .7s ease'});
+  star.style.transformOrigin='192px 52px';star.style.transformBox='view-box';star.style.transform='scale(.4)';star.style.transition='opacity .8s ease, transform .8s cubic-bezier(.2,1.6,.4,1)';
+  onSeen(sym,()=>{
+    let d=0;left.forEach((e,i)=>{e.style.transitionDelay=(i*80)+'ms';e.style.opacity='1'});d=left.length*80+300;
+    neck.style.transitionDelay=d+'ms';neck.style.opacity='1';d+=500;
+    right.forEach(e=>{e.style.transitionDelay=(d+(+e.getAttribute('cx')-138)*9)+'ms';e.style.opacity='1'});d+=(228-138)*9+500;
+    star.style.transitionDelay=d+'ms';star.style.opacity='1';star.style.transform='scale(1)';
+  });
+}
 }
 </script>
 </body>

@@ -146,7 +146,7 @@ body.done .rhead{display:block;margin:0 0 18px}
 
 <div class="band"><div class="in">
   <h1>바이오 진로 적합도 검사 · 짧은 설문</h1>
-  <p class="lede">44문항입니다. 앞의 29문항은 항목마다 얼마나 끌리는지 1~5로, 뒤의 15문항은 두 보기 중 가까운 쪽을 고릅니다. 기초과학과 응용과학으로 나눈 바이오 세부 분야 18개와 진로 경로 3개(대학, 정부출연연구소, 기업)의 조합, 그리고 직무 4개의 적합도를 채점합니다.</p>
+  <p class="lede">두 단계로 나뉜 44문항, 약 7분이에요. 1단계(15문항)는 일하는 곳, 방식, 직무를 두 보기 중 가까운 쪽으로 고르고, 2단계(29문항)는 분야마다 얼마나 끌리는지 1~5로 답해요. 기초과학과 응용과학으로 나눈 바이오 세부 분야 18개와 진로 경로 3개(대학, 정부출연연구소, 기업)의 조합, 그리고 직무 4개의 적합도를 채점합니다.</p>
   <p class="note" style="margin-top:8px">파일럿 v0.6 · 분야 구분은 OECD 연구분야 분류, AIMBE 의생물공학 전공 영역, 생명공학 색깔 분류를 바탕으로 했고 채점 기준은 가설입니다. 결과는 지금의 고민과 우선순위를 반영하므로 몇 달 뒤 다시 해 보세요. 맨 아래에서 동의하고 제출하면 응답이 설문 진행자의 구글 시트에 익명으로 저장됩니다.</p>
 
   <div class="grid">
@@ -261,10 +261,10 @@ E_stab:['고용·급여 안정을 중시','안정보다 자율을 우선'],
 E_prod:['결과가 제품으로 남길 원함','결과가 논문으로 남길 원함'],
 E_speed:['빠른 마감 속에서 힘이 남','시간을 들여 깊이 파고 싶어 함'],
 E_team:['팀의 일부로 협업하는 걸 선호','혼자 책임지는 프로젝트를 선호']};
-const SEC=[['I','1. 무엇에 끌리나요','항목마다 얼마나 끌리는지 1(전혀)부터 5(매우)까지 골라 주세요. 여러 항목에 모두 높게 답해도 됩니다.'],
-['W','2. 어떻게 일하는 게 맞나요','여기서부터는 둘 중 더 가까운 쪽을 고릅니다. 가운데 점은 정말 반반일 때만 쓰세요.'],
-['J','3. 어떤 직무가 맞나요','같은 분야 안에서도 연구개발, 생산, 품질관리, 인허가는 하는 일이 크게 다릅니다.'],
-['E','4. 어디서 일하고 싶나요','대학, 정부출연연구소, 기업을 가르는 근무 환경 선호입니다.']];
+const SEC=[['E','1단계 · 어떤 곳에서 일하고 싶나요','15문항 · 약 2분. 둘 중 더 가까운 쪽을 고릅니다. 가운데 점은 정말 반반일 때만 쓰세요. 먼저 대학, 정부출연연구소, 기업을 가르는 근무 환경 선호예요.'],
+['W','1단계 · 어떻게 일하는 게 맞나요','계속 둘 중 더 가까운 쪽을 고릅니다.'],
+['J','1단계 · 어떤 직무가 맞나요','같은 분야 안에서도 연구개발, 생산, 품질관리, 인허가는 하는 일이 크게 다릅니다.'],
+['I','2단계 · 무엇에 끌리나요','29문항 · 약 4분. 여기서부터는 항목마다 얼마나 끌리는지 1(전혀)부터 5(매우)까지 골라 주세요. 여러 항목에 모두 높게 답해도 됩니다.']];
 const Q=[
 ['I','세포 안에서 어떤 신호가 어떤 순서로 전달되는지 밝혀내기',{M:1}],
 ['I','왜 어떤 사람은 병에 걸리고 어떤 사람은 안 걸리는지 원리 찾기',{M:1}],
@@ -442,11 +442,12 @@ try{const a=document.createElement('a');a.href=url;a.download=name;document.body
 $('ovimg').src=url;$('ov').hidden=false}catch(e){say('이미지를 만들지 못했어요.','err')}b.disabled=false};
 $('ovclose').onclick=()=>{$('ov').hidden=true};
 renderQs();draw();
-const stUp=()=>{const n=A.filter(x=>x!=null).length,first=A.findIndex(x=>x==null);
+const ORD=SEC.flatMap(([k])=>Q.map((q,i)=>q[0]===k?i:-1).filter(i=>i>=0)),firstOpen=()=>{const i=ORD.find(i=>A[i]==null);return i==null?-1:i};
+const stUp=()=>{const n=A.filter(x=>x!=null).length,first=firstOpen();
 let sec='모든 문항에 답했어요 · 아래에서 제출해 주세요';
 if(first>=0){const k=Q[first][0],s=SEC.find(x=>x[0]===k);if(s)sec=s[1];}
 $('stSec').textContent=sec;$('stCnt').textContent=n+' / '+N+' · '+Math.round(n/N*100)+'%';$('stBar').style.width=(n/N*100).toFixed(1)+'%';$('stBar').parentNode.classList.toggle('zero',n===0);$('stJump').hidden=first<0};
-$('stJump').onclick=()=>{const i=A.findIndex(x=>x==null);const e=document.querySelector('.q[data-i="'+i+'"]');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})};
+$('stJump').onclick=()=>{const i=firstOpen();const e=document.querySelector('.q[data-i="'+i+'"]');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})};
 $('reset2').onclick=()=>$('reset').click();
 $('reset').addEventListener('click',()=>{document.body.classList.remove('done');window.scrollTo(0,0);stUp()});
 const showResult=()=>{document.body.classList.add('done');$('rmsg').textContent='제출해 주셔서 고마워요. 결과를 이미지로 저장할지 골라 주세요.';$('skipdl').hidden=false;draw();window.scrollTo(0,0)};

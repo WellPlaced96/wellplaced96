@@ -119,12 +119,12 @@ body.done #qs,body.done .fbband,body.done .stat,body.done .lede,body.done #demo{
 .stat .row{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3}
 .stat .row b{font-size:15px}
 .stat .sp{margin-left:auto;white-space:nowrap;color:var(--mute)}
-.stat .tr{position:relative;height:40px;border-radius:12px;background:#1b3fd8;overflow:hidden;margin-top:8px}
+.stat .tr{position:relative;height:27px;border-radius:8px;background:#1b3fd8;overflow:hidden;margin-top:8px}
 .stat .tr i{position:relative;display:block;height:100%;width:0;background:#f7b500;transition:width .7s cubic-bezier(.34,1.56,.64,1)}
-.stat .tr i::after{content:'';position:absolute;top:0;right:-14px;width:16px;height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='40' viewBox='0 0 16 40'%3E%3Cpath d='M0 0H7C15 10 15 10 7 20S-1 30 7 40H0Z' fill='%23f7b500'/%3E%3C/svg%3E") repeat-y;background-size:16px 40px;animation:wv 1.1s linear infinite}
+.stat .tr i::after{content:'';position:absolute;top:0;right:-4.7px;width:5.4px;height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='40' viewBox='0 0 16 40'%3E%3Cpath d='M0 0H7C15 10 15 10 7 20S-1 30 7 40H0Z' fill='%23f7b500'/%3E%3C/svg%3E") repeat-y;background-size:5.4px 13.5px;animation:wv .6s linear infinite}
 .stat .tr i::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);background-size:200% 100%;animation:sh 2.4s linear infinite}
 .stat .tr.zero i::after,.stat .tr.zero i::before{display:none}
-@keyframes wv{from{background-position:0 0}to{background-position:0 40px}}
+@keyframes wv{from{background-position:0 0}to{background-position:0 13.5px}}
 @keyframes sh{from{background-position:150% 0}to{background-position:-50% 0}}
 @media(prefers-reduced-motion:reduce){.stat .tr i::after,.stat .tr i::before{animation:none}.stat .tr i{transition:none}}
 .stat .acts{display:flex;gap:8px;margin-top:8px}

@@ -112,19 +112,53 @@ select{width:100%;min-height:44px;font:16px inherit;font-family:inherit;padding:
 .optin{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 #email{width:100%;min-height:44px;font:16px inherit;font-family:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
 .btn:disabled{opacity:.5;cursor:default}
+
+/* 설문 중에는 결과를 숨기고 진행 상태만 보여 준다. 제출 뒤에는 결과 화면으로 바꾼다. */
+.pbar,.bar{display:none!important}
+body:not(.done) .side{display:none}
+.grid{grid-template-columns:minmax(0,1fr)!important;max-width:760px;margin-left:auto;margin-right:auto}
+.side{position:static!important;max-height:none!important;overflow:visible!important}
+body.done #qs,body.done .fbband,body.done .stat,body.done .lede,body.done #demo{display:none!important}
+.stat{position:sticky;top:0;z-index:7;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px calc(10px)}
+.stat .in2{max-width:760px;margin:0 auto}
+.stat .row{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3}
+.stat .row b{font-size:15px}
+.stat .sp{margin-left:auto;white-space:nowrap;color:var(--mute)}
+.stat .tr{height:8px;border-radius:99px;background:var(--well);overflow:hidden;margin-top:8px}
+.stat .tr i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.stat .acts{display:flex;gap:8px;margin-top:8px}
+.stat .acts .btn{min-height:36px;font-size:13px;padding:0 12px}
+.rhead{display:none}
+body.done .rhead{display:block;margin:0 0 18px}
+.rhead h2{margin:0 0 6px}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:68px;font-size:20px!important;font-weight:700!important;border-radius:16px!important;margin-top:14px}
+.skip{display:block;width:100%;margin-top:10px}
+#saveimg{display:none}
+.s1{display:none!important}
 </style>
 </head>
 <body>
+<div class="stat" id="stat" role="status" aria-live="polite"><div class="in2">
+  <div class="row"><b id="stSec">진행 상황</b><span class="sp" id="stCnt"></span></div>
+  <div class="tr"><i id="stBar"></i></div>
+  <div class="acts"><button class="btn" type="button" id="stJump">안 푼 문항으로</button><button class="btn" type="button" id="reset2">처음부터</button></div>
+</div></div>
 <div class="pbar" aria-hidden="true"><i id="pbi"></i></div>
 
 <div class="band"><div class="in">
   <h1>바이오 진로 적합도 검사 · 긴 설문</h1>
-  <p class="lede">두 단계로 나뉜 111문항, 약 13분이에요. 1단계(68문항)를 마치면 나에게 맞는 바이오 세부 분야 순위가 먼저 나오고, 2단계(43문항)까지 마치면 18개 분야와 5개 경로(대학, 정부출연연구소, 대기업, 벤처, 병원)의 플레이트와 12개 직무 적합도가 완성돼요.</p>
+  <p class="lede">두 단계로 나뉜 111문항, 약 13분이에요. 1단계(68문항)에 이어 2단계(43문항)까지 답하고 제출하면, 18개 분야와 5개 경로(대학, 정부출연연구소, 대기업, 벤처, 병원)의 플레이트와 12개 직무 적합도를 한 번에 보여 드려요.</p>
   <p class="note" style="margin-top:8px">파일럿 v1.1 · 분야 구분은 OECD 연구분야 분류, AIMBE 의생물공학 전공 영역, 생명공학 색깔 분류를 바탕으로 했고 채점 기준은 가설입니다. 결과는 지금의 고민과 우선순위를 반영하므로 몇 달 뒤 다시 해 보세요. 맨 아래에서 동의하고 제출하면 응답이 설문 진행자의 구글 시트에 익명으로 저장됩니다.</p>
 
   <div class="grid">
     <div id="qs"></div>
     <aside class="side">
+      <div class="rhead" id="rhead">
+        <h2>내 결과 플레이트</h2>
+        <p class="note" id="rmsg">제출해 주셔서 고마워요. 결과를 이미지로 저장할지 골라 주세요.</p>
+        <button class="btn pri big" type="button" id="dl">결과 이미지 다운로드</button>
+        <button class="btn skip" type="button" id="skipdl">저장하지 않고 마치기</button>
+      </div>
       <div class="plate">
         <div class="ptop"><b>결과 플레이트</b><span class="note" id="prog"></span></div>
         <div class="pg" id="pg"></div>
@@ -135,13 +169,13 @@ select{width:100%;min-height:44px;font:16px inherit;font-family:inherit;padding:
       <div class="tools">
         <button class="btn pri" id="saveimg" disabled>결과 이미지 저장</button>
         <button class="btn" id="demo">예시 응답 채우기</button>
-        <button class="btn" id="reset">처음부터</button>
+        <button class="btn" id="reset">처음부터 다시 하기</button>
       </div>
     </aside>
   </div>
 </div></div>
 
-<div class="band" style="padding-top:0"><div class="in">
+<div class="band fbband" style="padding-top:0"><div class="in">
   <div class="fb">
     <h2>제출하기</h2>
     <p class="note" style="margin:0">결과를 확인했다면 아래를 채우고 제출해 주세요. 설문을 다듬는 데 쓰입니다.</p>
@@ -391,7 +425,7 @@ const $=id=>document.getElementById(id);
 const dots=i=>'<div class="dots" role="group" aria-label="A와 B 사이 선택">'+[-2,-1,0,1,2].map(v=>`<button data-n="q" data-i="${i}" data-v="${v}" aria-pressed="${A[i]===v}" aria-label="${['A에 매우 가까움','A에 가까움','반반','B에 가까움','B에 매우 가까움'][v+2]}"></button>`).join('')+'</div>';
 const usc=i=>'<div class="scale" role="group" aria-label="1 전혀 ~ 5 매우"><span>전혀</span>'+[1,2,3,4,5].map(v=>`<button data-n="q" data-i="${i}" data-v="${v}" aria-pressed="${A[i]===v}">${v}</button>`).join('')+'<span>매우</span></div>';
 const sc=(i,val,lo='전혀 아니다',hi='매우 그렇다')=>'<span>'+lo+'</span>'+[1,2,3,4,5].map(v=>`<button data-n="f" data-i="${i}" data-v="${v}" aria-pressed="${val===v}">${v}</button>`).join('')+'<span>'+hi+'</span>';
-function renderQs(){let n=0;$('qs').innerHTML=SEC.map(([k,h,d])=>'<div class="sec" id="sec-'+k+'"><h2>'+h+'</h2><p>'+d+'</p>'+Q.map((q,i)=>{if(q[0]!==k)return'';if(isU(q))return`<div class="q"><p class="qt">${++n}. ${q[1]}</p>${usc(i)}</div>`;return`<div class="q"><p class="qt">${++n}. ${q[1]}</p><div class="bi"><div class="a">${q[2]}</div>${dots(i)}<div class="b">${q[3]}</div></div></div>`}).join('')+'</div>'+(k==='I'?'<div class="s1" id="s1res"></div>':'')).join('');
+function renderQs(){let n=0;$('qs').innerHTML=SEC.map(([k,h,d])=>'<div class="sec" id="sec-'+k+'"><h2>'+h+'</h2><p>'+d+'</p>'+Q.map((q,i)=>{if(q[0]!==k)return'';if(isU(q))return`<div class="q" data-i="${i}"><p class="qt">${++n}. ${q[1]}</p>${usc(i)}</div>`;return`<div class="q" data-i="${i}"><p class="qt">${++n}. ${q[1]}</p><div class="bi"><div class="a">${q[2]}</div>${dots(i)}<div class="b">${q[3]}</div></div></div>`}).join('')+'</div>'+(k==='I'?'<div class="s1" id="s1res"></div>':'')).join('');
 $('fb1').innerHTML=sc(0,fb[0]);$('fb2').innerHTML=sc(1,fb[1]);$('fb0').innerHTML=sc(2,fb[2],'매우 불만족','매우 만족');}
 function user(){const s={},c={};Q.forEach((q,i)=>{if(A[i]==null)return;const w=isU(q)?q[2]:q[4],v=isU(q)?(A[i]-3)/2:A[i]/2;for(const k in w){s[k]=(s[k]||0)+w[k]*v;c[k]=(c[k]||0)+1}});for(const k in s)s[k]/=c[k];return s}
 function fit(p,u,keep){let n=0,d=0;for(const k in p){if(!keep(k)||u[k]==null)continue;n+=p[k]*u[k];d+=Math.abs(p[k])}return d?(n/d+1)*50:null}
@@ -429,7 +463,7 @@ $('demo').onclick=()=>{A=DEMO.slice();save();renderQs();draw()};
 $('bg2').innerHTML='<option value="">선택</option>'+[...new Set(F.map(f=>f[0]))].map(n=>'<option>'+n+'</option>').join('')+'<option>기타</option>';
 const sbtn=$('submit'),smsg=$('smsg');
 const say=(t,k)=>{smsg.textContent=t;smsg.className='msg'+(k?' '+k:'')};
-const markSent=()=>{sbtn.disabled=true;sbtn.textContent='제출 완료';$('shint').textContent='';say('제출됐어요. 참여해 주셔서 고마워요! 다시 하려면 위의 "처음부터"를 누르세요.','done')};
+const markSent=()=>{setTimeout(()=>showResult(),0);sbtn.disabled=true;sbtn.textContent='제출 완료';$('shint').textContent='';say('제출됐어요. 참여해 주셔서 고마워요! 다시 하려면 위의 "처음부터"를 누르세요.','done')};
 function missing(){const m=[];
 const q=A.filter(x=>x==null).length;if(q)m.push('질문 '+q+'개');
 const b=['bg1','bg2','bg3','bg4'].filter(id=>!$(id).value).length+(fb[2]==null?1:0);if(b)m.push('배경 '+b+'개');
@@ -494,6 +528,19 @@ try{const a=document.createElement('a');a.href=url;a.download=name;document.body
 $('ovimg').src=url;$('ov').hidden=false}catch(e){say('이미지를 만들지 못했어요.','err')}b.disabled=false};
 $('ovclose').onclick=()=>{$('ov').hidden=true};
 renderQs();draw();
+const stUp=()=>{const n=A.filter(x=>x!=null).length,first=A.findIndex(x=>x==null);
+let sec='모든 문항에 답했어요 · 아래에서 제출해 주세요';
+if(first>=0){const k=Q[first][0],s=SEC.find(x=>x[0]===k);if(s)sec=s[1];}
+$('stSec').textContent=sec;$('stCnt').textContent=n+' / '+N+' · '+Math.round(n/N*100)+'%';$('stBar').style.width=(n/N*100).toFixed(1)+'%';$('stJump').hidden=first<0};
+$('stJump').onclick=()=>{const i=A.findIndex(x=>x==null);const e=document.querySelector('.q[data-i="'+i+'"]');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})};
+$('reset2').onclick=()=>$('reset').click();
+$('reset').addEventListener('click',()=>{document.body.classList.remove('done');window.scrollTo(0,0);stUp()});
+const showResult=()=>{document.body.classList.add('done');$('rmsg').textContent='제출해 주셔서 고마워요. 결과를 이미지로 저장할지 골라 주세요.';$('skipdl').hidden=false;draw();window.scrollTo(0,0)};
+$('dl').onclick=()=>$('saveimg').click();
+$('skipdl').onclick=()=>{$('rmsg').innerHTML='참여해 주셔서 고마워요! 결과는 이 화면에서 언제든 다시 볼 수 있어요. <a href="/">처음 화면으로</a>';$('skipdl').hidden=true};
+if(!/[?&]demo/.test(location.search))$('demo').hidden=true;
+document.addEventListener('click',()=>setTimeout(stUp,0));document.addEventListener('change',()=>setTimeout(stUp,0));
+stUp();if(sent)showResult();
 }
 </script>
 </body>

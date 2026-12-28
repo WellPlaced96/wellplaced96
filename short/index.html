@@ -157,6 +157,7 @@ body.done .rhead{display:block;margin:0 0 18px}
         <p class="note" id="rmsg">제출해 주셔서 고마워요. 결과를 이미지로 저장할지 골라 주세요.</p>
         <button class="btn pri big" type="button" id="dl">결과 이미지 다운로드</button>
         <button class="btn skip" type="button" id="skipdl">저장하지 않고 마치기</button>
+        <button class="btn skip" type="button" id="wipe">이 기기에서 내 응답 지우기</button>
       </div>
       <div class="plate">
         <div class="ptop"><b>결과 플레이트</b><span class="note" id="prog"></span></div>
@@ -368,6 +369,7 @@ if(!ready){$('res').innerHTML='<p class="note">질문에 6개 이상 답하면 �
 $('res').innerHTML='<h3>잘 맞는 조합</h3>'+best.slice(0,3).map(r=>{const z=reasons(r,u);return`<div class="pick"><h3>${F[r.i][0]} × ${P[r.j][0]}<span>${r0(r.t)}</span></h3><div class="sub"><span>흥미 ${r0(r.si)}</span><span>작업 방식 ${r0(r.sw)}</span><span>환경 ${r0(r.se)}</span></div>${z.good.length?'<p class="ok">맞는 점: '+z.good.join(', ')+'</p>':''}${z.bad.length?'<p class="warn">살펴볼 점: '+z.bad.join(', ')+'</p>':''}</div>`}).join('')+(done<N?'<p class="note">아직 '+(N-done)+'개 질문이 남아 있어 결과가 바뀔 수 있습니다.</p>':'');
 const jb=JR.map((v,k)=>[v,k]).filter(x=>x[0]!=null).sort((a,b)=>b[0]-a[0])[0];
 $('barT').textContent='가장 잘 맞음: '+F[top.i][0]+' × '+P[top.j][0]+' '+r0(top.t)+(jb?' · 직무 '+J[jb[1]][0]:'');}
+var CID='';try{CID=localStorage.getItem('wp96cid')||'';if(!CID){CID=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('wp96cid',CID)}}catch(e){}
 function save(){if(window.__pv)return;try{localStorage.setItem('biofit4',JSON.stringify({A,fb,sent}))}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const n=b.dataset.n,v=+b.dataset.v;
 if(n==='q'){const i=+b.dataset.i;A[i]=A[i]===v?null:v;if(!t0)t0=Date.now();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===A[i])))}
@@ -392,7 +394,7 @@ sbtn.onclick=()=>{
 const m=missing();if(m.length){say('남은 항목이 있어요: '+m.join(', '),'err');return}
 const bg=['bg1','bg2','bg3','bg4'].map(id=>$(id).value);
 const{R,JR}=score(),b=R.filter(r=>r.t!=null&&!r.rare).sort((a,b)=>b.t-a.t).slice(0,3);
-const payload={version:'v0.6',agree:true,
+const payload={cid:CID,sec:t0?Math.round((Date.now()-t0)/1000):'',version:'v0.6',agree:true,
 answers:A.slice(),
 top:b.map(r=>F[r.i][0]+' × '+P[r.j][0]+' '+r0(r.t)),
 jobs:J.map((j,k)=>JR[k]==null?'':Math.round(JR[k])),
@@ -456,6 +458,7 @@ $('skipdl').onclick=()=>{$('rmsg').innerHTML='참여해 주셔서 고마워요! 
 if(!/[?&]demo/.test(location.search))$('demo').hidden=true;
 document.addEventListener('click',()=>setTimeout(stUp,0));document.addEventListener('change',()=>setTimeout(stUp,0));
 stUp();if(sent)showResult();
+$('wipe').onclick=()=>{try{localStorage.removeItem('biofit4')}catch(e){}location.replace(location.pathname)};
 const PV=new URLSearchParams(location.search);
 (async()=>{const k=PV.get('preview');if(!k)return;const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)))].map(b=>b.toString(16).padStart(2,'0')).join('');if(h!=='e5dca7f2a40fe4aa286945a7b64cb13729ea76751dda5f66082dc7f34708353c')return;window.__pv=true;
 const pick=(arr,name)=>name?arr.find(x=>x[0]===name)||null:null,prof={};
